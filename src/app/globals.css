@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/*
+ * 작은 농사 — 디자인 토큰
+ * 명세 19장 UX 원칙: 글자를 크게, 버튼을 크게, 아이콘만 쓰지 않는다.
+ */
+@theme {
+  --color-soil-50: #faf8f4;
+  --color-soil-100: #f2ede3;
+  --color-soil-200: #e3dac8;
+  --color-soil-700: #6b5b45;
+  --color-soil-900: #3b3227;
+
+  --color-leaf-50: #f1f8ee;
+  --color-leaf-100: #dcefd4;
+  --color-leaf-500: #5b9f4a;
+  --color-leaf-600: #4a8a3b;
+  --color-leaf-700: #3c7130;
+
+  --color-sun-500: #e8913a;
+
+  /* 본문 최소 16px, 주요 정보 18~22px */
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.375rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-soil-50);
+  color: var(--color-soil-900);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-family:
+    "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
+  /* 하단 내비게이션에 가리지 않도록 */
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/*
+ * 되풀이되는 모양은 @utility 로 등록한다.
+ * Tailwind v4 에서는 이렇게 해야 다른 규칙에서 @apply 로 가져다 쓸 수 있다.
+ */
+
+/* 버튼 최소 높이 48px, 권장 52~56px (명세 19장) */
+@utility btn {
+  @apply inline-flex min-h-[54px] w-full items-center justify-center gap-2
+         rounded-2xl px-5 text-lg font-semibold transition
+         active:scale-[0.99] disabled:opacity-50 disabled:active:scale-100;
+}
+
+@utility btn-primary {
+  @apply btn bg-leaf-600 text-white shadow-sm hover:bg-leaf-700;
+}
+
+@utility btn-secondary {
+  @apply btn border-2 border-soil-200 bg-white text-soil-900 hover:bg-soil-100;
+}
+
+@utility btn-kakao {
+  @apply btn bg-[#fee500] text-[#191600] hover:brightness-95;
+}
+
+/* 선택지 칩 — 작업 종류, 농장 형태, 작물 고르기 */
+@utility chip {
+  @apply inline-flex min-h-[48px] items-center justify-center gap-1.5
+         rounded-xl border-2 border-soil-200 bg-white px-4 text-base
+         font-medium text-soil-900 transition;
+}
+
+@utility chip-on {
+  @apply border-leaf-600 bg-leaf-50 text-leaf-700;
+}
+
+@utility card {
+  @apply rounded-2xl border border-soil-200 bg-white p-5 shadow-sm;
+}
+
+@utility field {
+  @apply min-h-[54px] w-full rounded-2xl border-2 border-soil-200 bg-white
+         px-4 text-lg text-soil-900 outline-none
+         placeholder:text-soil-700/50 focus:border-leaf-600;
+}
+
+@utility label {
+  @apply mb-2 block text-lg font-semibold text-soil-900;
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-lg px-5 py-6;
+}
+
+@utility page-title {
+  @apply text-2xl font-bold text-soil-900;
+}

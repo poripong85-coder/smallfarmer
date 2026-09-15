@@ -1,0 +1,115 @@
+import Link from "next/link";
+import AiAnswerView from "@/components/AiAnswerView";
+import ReactionButton from "@/components/ReactionButton";
+import { formatDayLabel } from "@/lib/dates";
+import { cropEmoji } from "@/lib/crops";
+import { workTypeEmoji, workTypeLabel, type EntryWithDetails } from "@/lib/types";
+
+/**
+ * 기록 한 칸. 작물 타임라인(명세 08)과 농사 이야기 피드(명세 10)에서 함께 쓴다.
+ * 기록과 자랑을 같은 데이터로 처리하기 때문에 컴포넌트도 하나다.
+ */
+export default function EntryCard({
+  entry,
+  showAuthor = false,
+  showCrop = false,
+  showReaction = false,
+}: {
+  entry: EntryWithDetails;
+  showAuthor?: boolean;
+  showCrop?: boolean;
+  showReaction?: boolean;
+}) {
+  const work = workTypeLabel(entry.work_type);
+
+  return (
+    <article className="card">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="text-lg font-bold text-soil-900">
+          {formatDayLabel(entry.created_at)}
+        </span>
+
+        {showAuthor && entry.author?.nickname && (
+          <span className="text-base text-soil-700">
+            {entry.author.nickname}님
+          </span>
+        )}
+
+        {showCrop && entry.crop && (
+          <Link
+            href={`/crop/${entry.crop.id}`}
+            className="text-base font-semibold text-leaf-700"
+          >
+            {cropEmoji(entry.crop.crop_name)} {entry.crop.crop_name}
+          </Link>
+        )}
+
+        {entry.visibility === "public" && !showAuthor && (
+          <span className="rounded-full bg-leaf-50 px-2 py-0.5 text-sm font-semibold text-leaf-700">
+            공개
+          </span>
+        )}
+      </header>
+
+      {work && (
+        <p className="mt-2 text-lg font-semibold text-soil-900">
+          <span aria-hidden>{workTypeEmoji(entry.work_type)}</span> {work}
+        </p>
+      )}
+
+      {entry.images.length > 0 && (
+        <ul
+          className={`mt-3 grid gap-2 ${
+            entry.images.length === 1 ? "grid-cols-1" : "grid-cols-2"
+          }`}
+        >
+          {entry.images.map((image) => (
+            <li key={image.id}>
+              {/* Supabase Storage 공개 URL — 최적화 없이 그대로 띄운다 */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={image.image_url}
+                alt="농사 기록 사진"
+                loading="lazy"
+                className="w-full rounded-xl object-cover"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {entry.content && (
+        <p className="mt-3 text-lg leading-relaxed whitespace-pre-wrap text-soil-900">
+          {entry.content}
+        </p>
+      )}
+
+      {entry.ai_answer && (
+        <div className="mt-4 rounded-2xl bg-soil-50 p-4">
+          <p className="mb-3 text-base font-bold text-soil-700">
+            🌾 작은 농사 도우미 답변
+          </p>
+          <AiAnswerView
+            answer={{
+              summary: entry.ai_answer.summary,
+              possible_causes: entry.ai_answer.possible_causes ?? [],
+              checks: entry.ai_answer.checks ?? [],
+              actions: entry.ai_answer.actions ?? [],
+              warning: entry.ai_answer.warning ?? "",
+            }}
+          />
+        </div>
+      )}
+
+      {showReaction && (
+        <footer className="mt-4">
+          <ReactionButton
+            entryId={entry.id}
+            initialCount={entry.reaction_count}
+            initialReacted={entry.reacted_by_me}
+          />
+        </footer>
+      )}
+    </article>
+  );
+}
