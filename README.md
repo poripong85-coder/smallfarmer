@@ -76,7 +76,34 @@ cp .env.example .env.local
 npm run dev       # 개발 서버
 npm run build     # 프로덕션 빌드
 npm run typecheck # 타입 검사
+npm run lint      # 린트
+npm run test:db   # 마이그레이션 + DB 규칙 검사 (psql 필요)
 ```
+
+### 5. CI
+
+`.github/workflows/ci.yml` 이 PR 과 `main` 푸시마다 두 가지를 돌립니다.
+
+| 잡 | 하는 일 |
+|---|---|
+| 타입 검사 · 린트 · 빌드 | `npm ci` 후 `typecheck` → `lint` → `build` |
+| 마이그레이션 · DB 규칙 | Postgres 16 을 띄워 마이그레이션을 적용하고 RLS 와 기록 규칙을 검사 |
+
+두 번째 잡은 `supabase/tests/` 에 있고 `npm run test:db` 로 로컬에서도 돌릴 수 있습니다.
+검사하는 것은 두 가지입니다.
+
+- **RLS 격리** — 남의 비공개 기록이 보이지 않는지, 남의 농장에 작물을 넣을 수 없는지,
+  남의 기록을 지울 수 없는지. 반대로 공개 기록과 그 작물명은 피드용으로 보이는지.
+- **사진 또는 내용 중 하나** — 사진만 있는 기록, 내용만 있는 기록은 저장되고
+  둘 다 없는 빈 기록은 막히는지.
+
+두 번째 항목은 실제로 한 번 깨졌던 곳이라 회귀 검사로 남겨뒀습니다.
+사진만 있는 기록 검사는 **일부러 트랜잭션으로 묶지 않고** 앱과 똑같이 돌립니다.
+묶어서 돌리면 통과해버려서 버그를 놓칩니다.
+
+CI 는 Supabase 에 접속하지 않습니다. 빌드에 쓰는 값은 형식만 맞춘 가짜이고,
+DB 검사는 일회용 Postgres 컨테이너에 `supabase/tests/00_stub.sql` 로
+`auth` / `storage` 스키마만 흉내내서 씁니다.
 
 ---
 
