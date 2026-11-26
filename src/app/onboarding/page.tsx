@@ -27,7 +27,7 @@ export default async function OnboardingFarmPage() {
         <br />
         짓고 계세요?
       </h1>
-      <p className="mt-3 mb-8 text-lg text-soil-700">
+      <p className="mt-3 mb-8 text-lg text-ink-700">
         한 번만 입력하면 돼요.
       </p>
 

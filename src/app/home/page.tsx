@@ -6,7 +6,7 @@ import EntryCard from "@/components/EntryCard";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { getOnboardingStep, onboardingPath } from "@/lib/onboarding";
 import { fetchFeed, fetchRecentEntries } from "@/lib/entries";
-import { cropEmoji } from "@/lib/crops";
+import { cropEmoji, cropTint } from "@/lib/crops";
 import { growingLabel } from "@/lib/dates";
 import type { Crop } from "@/lib/types";
 
@@ -44,13 +44,13 @@ export default async function HomePage() {
   return (
     <>
       <main className="page">
-        <h1 className="text-xl font-bold text-leaf-700">작은 농사</h1>
-        <p className="mt-2 text-2xl font-bold text-soil-900">
+        <h1 className="text-xl font-bold text-moss-700">작은 농사</h1>
+        <p className="mt-2 text-2xl font-bold text-ink-900">
           안녕하세요{nickname ? `, ${nickname}님` : ""}.
         </p>
 
         <section className="mt-6">
-          <h2 className="mb-3 text-xl font-bold text-soil-900">오늘 우리 농장</h2>
+          <h2 className="mb-3 text-xl font-bold text-ink-900">오늘 우리 농장</h2>
           {growing.length === 0 ? (
             <EmptyState
               title="아직 등록한 작물이 없어요."
@@ -64,15 +64,19 @@ export default async function HomePage() {
                 <li key={crop.id}>
                   <Link
                     href={`/crop/${crop.id}`}
-                    className="flex min-h-[56px] items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-sm"
+                    className="patch flex min-h-[60px] items-center gap-3 px-4 py-3"
                   >
-                    <span aria-hidden className="text-2xl">
+                    <span
+                      aria-hidden
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center text-xl ${cropTint(crop.crop_name).tile}`}
+                      style={{ borderRadius: "0.75rem 0.85rem 0.78rem 0.82rem" }}
+                    >
                       {cropEmoji(crop.crop_name)}
                     </span>
                     <span className="flex-1 text-xl font-semibold">
                       {crop.crop_name}
                     </span>
-                    <span className="text-lg text-soil-700">
+                    <span className="text-lg text-ink-700">
                       {growingLabel(crop.planted_at)}
                     </span>
                   </Link>
@@ -93,7 +97,7 @@ export default async function HomePage() {
         </section>
 
         <section className="mt-8">
-          <h2 className="mb-3 text-xl font-bold text-soil-900">최근 기록</h2>
+          <h2 className="mb-3 text-xl font-bold text-ink-900">최근 기록</h2>
           {recent.length === 0 ? (
             <EmptyState
               title="아직 농사 기록이 없어요."
@@ -115,10 +119,10 @@ export default async function HomePage() {
         {feed.length > 0 && (
           <section className="mt-8">
             <div className="mb-3 flex items-baseline justify-between">
-              <h2 className="text-xl font-bold text-soil-900">
+              <h2 className="text-xl font-bold text-ink-900">
                 다른 사람들의 작은 농사
               </h2>
-              <Link href="/feed" className="text-base font-semibold text-leaf-700">
+              <Link href="/feed" className="text-base font-semibold text-moss-700">
                 더 보기
               </Link>
             </div>

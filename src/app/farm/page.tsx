@@ -38,7 +38,7 @@ export default async function FarmPage() {
     <>
       <main className="page">
         <h1 className="page-title">우리 농장</h1>
-        <p className="mt-1 text-lg text-soil-700">
+        <p className="mt-1 text-lg text-ink-700">
           {farm.name}
           {farm.region ? ` · ${farm.region}` : ""}
         </p>
@@ -63,7 +63,7 @@ export default async function FarmPage() {
 
               {finished.length > 0 && (
                 <>
-                  <h2 className="mt-8 mb-3 text-xl font-bold text-soil-700">
+                  <h2 className="mt-8 mb-3 text-xl font-bold text-ink-700">
                     농사를 마친 작물
                   </h2>
                   <ul className="space-y-3">

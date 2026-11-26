@@ -45,11 +45,16 @@ export default function ReactionButton({
       type="button"
       onClick={toggle}
       aria-pressed={reacted}
-      className={`inline-flex min-h-[48px] items-center gap-2 rounded-xl border-2 px-4 text-base font-semibold transition ${
+      className={`chip min-h-[48px] px-4 ${reacted ? "chip-on" : ""}`}
+      style={
         reacted
-          ? "border-leaf-600 bg-leaf-50 text-leaf-700"
-          : "border-soil-200 bg-white text-soil-700"
-      }`}
+          ? {
+              backgroundColor: "var(--color-bloom-100)",
+              color: "var(--color-bloom-600)",
+              boxShadow: "inset 0 0 0 2px var(--color-bloom-400)",
+            }
+          : undefined
+      }
     >
       <span aria-hidden>❤️</span>
       <span>잘 키우셨어요</span>

@@ -27,3 +27,30 @@ export const CROP_PRESETS: CropPreset[] = [
 export function cropEmoji(cropName: string): string {
   return CROP_PRESETS.find((c) => c.name === cropName)?.emoji ?? "🌱";
 }
+
+/**
+ * 작물마다 다른 색 조각으로 보이게 한다.
+ * 스티커 한 장씩 붙여 모은 것처럼 보이라고 이름으로 색을 고정한다.
+ * (같은 작물은 언제 봐도 같은 색이어야 한다)
+ *
+ * 잎을 키우는 기록장이니 초록이 주인이고, 물빛과 흙빛은 가끔 섞는다.
+ * 분홍은 작물에 쓰지 않는다 — 반응과 공개 표시에만 남겨둔다.
+ */
+const TINTS = [
+  { wash: "bg-moss-50", tile: "bg-moss-100 text-moss-700", line: "text-moss-700" },
+  { wash: "bg-fern-50", tile: "bg-fern-100 text-fern-700", line: "text-fern-700" },
+  { wash: "bg-moss-50", tile: "bg-moss-200 text-moss-700", line: "text-moss-700" },
+  { wash: "bg-mist-50", tile: "bg-mist-100 text-mist-600", line: "text-mist-600" },
+  { wash: "bg-moss-50", tile: "bg-moss-100 text-moss-700", line: "text-moss-700" },
+  { wash: "bg-clay-50", tile: "bg-clay-100 text-clay-600", line: "text-clay-600" },
+] as const;
+
+export function cropTint(cropName: string): (typeof TINTS)[number] {
+  // 한글은 코드값이 몰려 있어서 단순 합으로는 색이 치우친다. 섞어서 흩트린다.
+  let h = 2166136261;
+  for (let i = 0; i < cropName.length; i += 1) {
+    h ^= cropName.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return TINTS[Math.abs(h) % TINTS.length];
+}

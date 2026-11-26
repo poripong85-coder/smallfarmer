@@ -20,7 +20,7 @@ export default async function OnboardingCropPage() {
         <br />
         하나 등록해보세요.
       </h1>
-      <p className="mt-3 mb-8 text-lg text-soil-700">
+      <p className="mt-3 mb-8 text-lg text-ink-700">
         나중에 얼마든지 더 추가할 수 있어요.
       </p>
 

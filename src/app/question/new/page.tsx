@@ -30,11 +30,11 @@ export default async function NewQuestionPage({ searchParams }: Props) {
   return (
     <>
       <main className="page">
-        <Link href={backHref} className="text-lg text-soil-700">
+        <Link href={backHref} className="text-lg text-ink-700">
           ← 돌아가기
         </Link>
         <h1 className="page-title mt-3">사진으로 물어보기</h1>
-        <p className="mt-2 mb-8 text-lg text-soil-700">
+        <p className="mt-2 mb-8 text-lg text-ink-700">
           잎이나 열매가 잘 보이게 찍으면 더 정확해요.
         </p>
 

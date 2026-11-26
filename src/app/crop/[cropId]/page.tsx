@@ -5,7 +5,7 @@ import EmptyState from "@/components/EmptyState";
 import EntryCard from "@/components/EntryCard";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { fetchCropEntries } from "@/lib/entries";
-import { cropEmoji } from "@/lib/crops";
+import { cropEmoji, cropTint } from "@/lib/crops";
 import { formatDate, growingLabel } from "@/lib/dates";
 import type { Crop } from "@/lib/types";
 
@@ -43,32 +43,44 @@ export default async function CropDetailPage({ params }: Props) {
   if (!crop) notFound();
 
   const entries = await fetchCropEntries(supabase, crop.id, user.id);
+  const tint = cropTint(crop.crop_name);
 
   return (
     <>
       <main className="page">
-        <Link href="/farm" className="text-lg text-soil-700">
+        <Link href="/farm" className="text-lg text-ink-700">
           ← 내 농장
         </Link>
 
-        <header className="mt-3">
-          <h1 className="text-3xl font-bold text-soil-900">
-            <span aria-hidden>{cropEmoji(crop.crop_name)}</span>{" "}
-            {crop.crop_name}
-          </h1>
+        {/* 화분에 꽂아둔 이름표처럼 */}
+        <header className={`patch stitched mt-3 p-5 ${tint.line}`}>
+          <div className="flex items-center gap-4">
+            <span
+              aria-hidden
+              className={`flex h-16 w-16 shrink-0 items-center justify-center text-[30px] ${tint.tile}`}
+              style={{ borderRadius: "var(--radius-patch-sm)" }}
+            >
+              {cropEmoji(crop.crop_name)}
+            </span>
+            <h1 className="text-3xl font-bold text-ink-900">
+              {crop.crop_name}
+            </h1>
+          </div>
 
-          <dl className="mt-4 flex gap-8">
+          <dl className="mt-5 flex gap-3">
             {crop.planted_at && (
-              <div>
-                <dt className="text-base text-soil-700">심은 날</dt>
-                <dd className="text-xl font-semibold">
+              <div className="flex-1 bg-paper-200 px-4 py-3"
+                   style={{ borderRadius: "var(--radius-patch-sm)" }}>
+                <dt className="text-base text-ink-700">심은 날</dt>
+                <dd className="text-xl font-semibold text-ink-900">
                   {formatDate(crop.planted_at)}
                 </dd>
               </div>
             )}
-            <div>
-              <dt className="text-base text-soil-700">키운 지</dt>
-              <dd className="text-xl font-semibold">
+            <div className="flex-1 bg-paper-200 px-4 py-3"
+                 style={{ borderRadius: "var(--radius-patch-sm)" }}>
+              <dt className="text-base text-ink-700">키운 지</dt>
+              <dd className="text-xl font-semibold text-ink-900">
                 {crop.status === "finished"
                   ? "농사 마침"
                   : growingLabel(crop.planted_at).replace("심은 지 ", "")}
@@ -77,7 +89,7 @@ export default async function CropDetailPage({ params }: Props) {
           </dl>
 
           {crop.memo && (
-            <p className="mt-4 rounded-2xl bg-soil-100 p-4 text-lg text-soil-700">
+            <p className="mt-4 rounded-2xl bg-paper-200 p-4 text-lg text-ink-700">
               {crop.memo}
             </p>
           )}
@@ -93,7 +105,7 @@ export default async function CropDetailPage({ params }: Props) {
         </div>
 
         <section className="mt-8">
-          <h2 className="mb-4 text-xl font-bold text-soil-900">농사 기록</h2>
+          <h2 className="mb-4 text-xl font-bold text-ink-900">농사 기록</h2>
 
           {entries.length === 0 ? (
             <EmptyState

@@ -73,7 +73,7 @@ export default function QuestionForm({
       <div className="space-y-6">
         <AiAnswerView answer={answer} />
 
-        <p className="rounded-2xl bg-soil-100 p-4 text-base text-soil-700">
+        <p className="rounded-2xl bg-paper-200 p-4 text-base text-ink-700">
           이 질문과 답변은 작물 기록에 저장했어요. 나중에 다시 볼 수 있어요.
         </p>
 
@@ -122,7 +122,7 @@ export default function QuestionForm({
           placeholder="무엇이 궁금하세요?&#10;예: 잎이 노랗게 변했어요."
           className="field py-3"
         />
-        <p className="mt-2 text-base text-soil-700">
+        <p className="mt-2 text-base text-ink-700">
           질문을 적지 않고 사진만 보내도 괜찮아요.
         </p>
       </div>
@@ -142,13 +142,13 @@ export default function QuestionForm({
       </button>
 
       {busy && (
-        <p className="text-center text-lg text-soil-700">
+        <p className="text-center text-lg text-ink-700">
           사진을 살펴보고 있어요. 잠시만 기다려주세요.
         </p>
       )}
 
       {photos.length === 0 && (
-        <p className="text-center text-base text-soil-700">
+        <p className="text-center text-base text-ink-700">
           사진을 한 장 올리면 물어볼 수 있어요.
         </p>
       )}

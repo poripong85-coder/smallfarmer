@@ -84,7 +84,7 @@ export default function FarmForm({
           placeholder="예: 충남 천안"
           className="field"
         />
-        <p className="mt-2 text-base text-soil-700">
+        <p className="mt-2 text-base text-ink-700">
           자세한 주소는 받지 않아요. 시·군까지만 적어주세요.
         </p>
       </div>

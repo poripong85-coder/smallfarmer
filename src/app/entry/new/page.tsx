@@ -31,7 +31,7 @@ export default async function NewEntryPage({ searchParams }: Props) {
   return (
     <>
       <main className="page">
-        <Link href={backHref} className="text-lg text-soil-700">
+        <Link href={backHref} className="text-lg text-ink-700">
           ← 돌아가기
         </Link>
         <h1 className="page-title mt-3 mb-8">오늘 농사 기록하기</h1>

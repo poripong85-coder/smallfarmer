@@ -1,6 +1,9 @@
 import Link from "next/link";
 
-/** 명세 20장 — 빈 화면 문구 */
+/**
+ * 명세 20장 — 빈 화면 문구.
+ * 아직 아무것도 붙이지 않은 빈 자리처럼, 점선만 둘러 비워둔다.
+ */
 export default function EmptyState({
   title,
   description,
@@ -13,9 +16,19 @@ export default function EmptyState({
   ctaHref: string;
 }) {
   return (
-    <div className="card text-center">
-      <p className="text-xl font-bold text-soil-900">{title}</p>
-      <p className="mt-2 text-lg text-soil-700">{description}</p>
+    <div
+      className="px-5 py-7 text-center text-paper-300"
+      style={{
+        borderRadius: "var(--radius-patch)",
+        border: "2px dashed var(--color-paper-300)",
+        backgroundColor: "color-mix(in srgb, var(--color-paper-50) 70%, transparent)",
+      }}
+    >
+      <p aria-hidden className="text-3xl">
+        🌿
+      </p>
+      <p className="mt-2 text-xl font-bold text-ink-900">{title}</p>
+      <p className="mt-1.5 text-lg text-ink-700">{description}</p>
       <Link href={ctaHref} className="btn-primary mt-5">
         {ctaLabel}
       </Link>

@@ -137,15 +137,15 @@ export default function EntryForm({
       </div>
 
       {/* 명세 10장 — 기록과 자랑을 같은 데이터로 처리한다 */}
-      <label className="flex min-h-[54px] cursor-pointer items-center justify-between gap-4 rounded-2xl border-2 border-soil-200 bg-white px-4">
-        <span className="text-lg font-semibold">
+      <label className="patch-bloom flex min-h-[58px] cursor-pointer items-center justify-between gap-4 px-4">
+        <span className="relative z-10 text-lg font-semibold text-ink-900">
           다른 사람에게도 보여주기
         </span>
         <input
           type="checkbox"
           checked={isPublic}
           onChange={(e) => setIsPublic(e.target.checked)}
-          className="h-7 w-7 accent-leaf-600"
+          className="relative z-10 h-7 w-7 accent-bloom-600"
         />
       </label>
 
@@ -160,7 +160,7 @@ export default function EntryForm({
       </button>
 
       {!canSubmit && (
-        <p className="text-center text-base text-soil-700">
+        <p className="text-center text-base text-ink-700">
           사진 한 장만 올려도 저장할 수 있어요.
         </p>
       )}

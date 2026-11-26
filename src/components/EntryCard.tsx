@@ -2,12 +2,14 @@ import Link from "next/link";
 import AiAnswerView from "@/components/AiAnswerView";
 import ReactionButton from "@/components/ReactionButton";
 import { formatDayLabel } from "@/lib/dates";
-import { cropEmoji } from "@/lib/crops";
+import { cropEmoji, cropTint } from "@/lib/crops";
 import { workTypeEmoji, workTypeLabel, type EntryWithDetails } from "@/lib/types";
 
 /**
  * 기록 한 칸. 작물 타임라인(명세 08)과 농사 이야기 피드(명세 10)에서 함께 쓴다.
  * 기록과 자랑을 같은 데이터로 처리하기 때문에 컴포넌트도 하나다.
+ *
+ * 공책에 사진을 붙이고 날짜를 적어둔 쪽처럼 보이게 한다.
  */
 export default function EntryCard({
   entry,
@@ -21,16 +23,17 @@ export default function EntryCard({
   showReaction?: boolean;
 }) {
   const work = workTypeLabel(entry.work_type);
+  const tint = entry.crop ? cropTint(entry.crop.crop_name) : null;
 
   return (
-    <article className="card">
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="text-lg font-bold text-soil-900">
+    <article className="patch p-5">
+      <header className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+        <span className="tag bg-paper-200 text-ink-700">
           {formatDayLabel(entry.created_at)}
         </span>
 
         {showAuthor && entry.author?.nickname && (
-          <span className="text-base text-soil-700">
+          <span className="text-base text-ink-700">
             {entry.author.nickname}님
           </span>
         )}
@@ -38,21 +41,20 @@ export default function EntryCard({
         {showCrop && entry.crop && (
           <Link
             href={`/crop/${entry.crop.id}`}
-            className="text-base font-semibold text-leaf-700"
+            className={`tag ${tint?.tile ?? "bg-moss-100 text-moss-700"}`}
           >
-            {cropEmoji(entry.crop.crop_name)} {entry.crop.crop_name}
+            <span aria-hidden>{cropEmoji(entry.crop.crop_name)}</span>
+            {entry.crop.crop_name}
           </Link>
         )}
 
         {entry.visibility === "public" && !showAuthor && (
-          <span className="rounded-full bg-leaf-50 px-2 py-0.5 text-sm font-semibold text-leaf-700">
-            공개
-          </span>
+          <span className="tag bg-bloom-100 text-bloom-600">공개</span>
         )}
       </header>
 
       {work && (
-        <p className="mt-2 text-lg font-semibold text-soil-900">
+        <p className="mt-2.5 text-lg font-semibold text-ink-900">
           <span aria-hidden>{workTypeEmoji(entry.work_type)}</span> {work}
         </p>
       )}
@@ -71,7 +73,7 @@ export default function EntryCard({
                 src={image.image_url}
                 alt="농사 기록 사진"
                 loading="lazy"
-                className="w-full rounded-xl object-cover"
+                className="w-full rounded-[0.9rem_1.05rem_0.95rem_1rem] object-cover"
               />
             </li>
           ))}
@@ -79,14 +81,14 @@ export default function EntryCard({
       )}
 
       {entry.content && (
-        <p className="mt-3 text-lg leading-relaxed whitespace-pre-wrap text-soil-900">
+        <p className="mt-3 text-lg leading-relaxed whitespace-pre-wrap text-ink-900">
           {entry.content}
         </p>
       )}
 
       {entry.ai_answer && (
-        <div className="mt-4 rounded-2xl bg-soil-50 p-4">
-          <p className="mb-3 text-base font-bold text-soil-700">
+        <div className="patch-mist mt-4 p-4">
+          <p className="mb-3 text-base font-bold text-mist-600">
             🌾 작은 농사 도우미 답변
           </p>
           <AiAnswerView

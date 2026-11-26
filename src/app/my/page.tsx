@@ -35,14 +35,14 @@ export default async function MyPage() {
         <h1 className="page-title">MY</h1>
 
         <section className="card mt-6">
-          <p className="text-2xl font-bold text-soil-900">
+          <p className="text-2xl font-bold text-ink-900">
             {profile?.nickname?.trim() || "농부"}님
           </p>
           {profile?.region && (
-            <p className="mt-1 text-lg text-soil-700">{profile.region}</p>
+            <p className="mt-1 text-lg text-ink-700">{profile.region}</p>
           )}
           {profile?.created_at && (
-            <p className="mt-3 text-base text-soil-700">
+            <p className="mt-3 text-base text-ink-700">
               {formatDate(profile.created_at)}부터 함께하고 있어요.
             </p>
           )}
@@ -50,9 +50,9 @@ export default async function MyPage() {
 
         {farm && (
           <section className="card mt-4">
-            <h2 className="text-lg font-bold text-soil-700">내 농장</h2>
+            <h2 className="text-lg font-bold text-ink-700">내 농장</h2>
             <p className="mt-1 text-xl font-semibold">{farm.name}</p>
-            <p className="text-lg text-soil-700">
+            <p className="text-lg text-ink-700">
               {farm.farm_type}
               {farm.region ? ` · ${farm.region}` : ""}
             </p>
@@ -60,8 +60,8 @@ export default async function MyPage() {
         )}
 
         <section className="card mt-4">
-          <h2 className="text-lg font-bold text-soil-700">남긴 농사 기록</h2>
-          <p className="mt-1 text-2xl font-bold text-leaf-700">
+          <h2 className="text-lg font-bold text-ink-700">남긴 농사 기록</h2>
+          <p className="mt-1 text-2xl font-bold text-moss-700">
             {entryCount ?? 0}개
           </p>
         </section>
