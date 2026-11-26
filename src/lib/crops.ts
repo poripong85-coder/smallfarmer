@@ -37,12 +37,12 @@ export function cropEmoji(cropName: string): string {
  * 분홍은 작물에 쓰지 않는다 — 반응과 공개 표시에만 남겨둔다.
  */
 const TINTS = [
-  { wash: "bg-moss-50", tile: "bg-moss-100 text-moss-700", line: "text-moss-700" },
-  { wash: "bg-fern-50", tile: "bg-fern-100 text-fern-700", line: "text-fern-700" },
-  { wash: "bg-moss-50", tile: "bg-moss-200 text-moss-700", line: "text-moss-700" },
-  { wash: "bg-mist-50", tile: "bg-mist-100 text-mist-600", line: "text-mist-600" },
-  { wash: "bg-moss-50", tile: "bg-moss-100 text-moss-700", line: "text-moss-700" },
-  { wash: "bg-clay-50", tile: "bg-clay-100 text-clay-600", line: "text-clay-600" },
+  { wash: "bg-moss-50", tile: "bg-moss-100 text-moss-700", line: "text-moss-700", stitch: "stitched" },
+  { wash: "bg-fern-50", tile: "bg-fern-100 text-fern-700", line: "text-fern-700", stitch: "stitched-dot" },
+  { wash: "bg-butter-50", tile: "bg-butter-100 text-butter-700", line: "text-butter-700", stitch: "stitched" },
+  { wash: "bg-mist-50", tile: "bg-mist-100 text-mist-600", line: "text-mist-600", stitch: "stitched-dot" },
+  { wash: "bg-moss-50", tile: "bg-moss-200 text-moss-700", line: "text-moss-700", stitch: "stitched" },
+  { wash: "bg-clay-50", tile: "bg-clay-100 text-clay-600", line: "text-clay-600", stitch: "stitched-dot" },
 ] as const;
 
 export function cropTint(cropName: string): (typeof TINTS)[number] {

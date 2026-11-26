@@ -11,7 +11,15 @@
  * 손글씨체는 쓰지 않는다 — 예쁘지만 부모님 세대가 읽기 어렵다.
  */
 @theme {
-  /* 종이 — 크림색 도화지 */
+  /* 밭 — 풀과 흙. 이 색이 바탕이 된다. */
+  --color-grass-100: #dde9bd;
+  --color-grass-200: #cfe0a6;
+  --color-grass-300: #bed391;
+  --color-soil-200: #d3bf98;
+  --color-soil-300: #c0a67c;
+  --color-soil-400: #ab8d64;
+
+  /* 종이 — 밭 위에 올려두는 조각 */
   --color-paper-50: #fdfbf5;
   --color-paper-100: #f8f4e9;
   --color-paper-200: #efe8d7;
@@ -24,7 +32,7 @@
 
   /* 이끼 — 잎, 기본 행동 */
   --color-moss-50: #eef4e8;
-  --color-moss-100: #dcead1;
+  --color-moss-100: #d8edc6;
   --color-moss-200: #c3dbb4;
   --color-moss-400: #94b884;
   --color-moss-600: #5f8a50;
@@ -32,24 +40,29 @@
 
   /* 고사리 — 잎의 다른 결 */
   --color-fern-50: #eaf3ef;
-  --color-fern-100: #d4e8df;
+  --color-fern-100: #cbeadd;
   --color-fern-600: #4f8671;
   --color-fern-700: #3d6b59;
 
   /* 물안개 — 물주기, 비 */
   --color-mist-50: #eef3f7;
-  --color-mist-100: #dbe8f0;
+  --color-mist-100: #d4e9f5;
   --color-mist-300: #aecadd;
   --color-mist-600: #5d87a3;
 
   /* 흙 — 수확, 열매 */
   --color-clay-50: #f9efe7;
-  --color-clay-100: #f3e0d2;
+  --color-clay-100: #fbe0cd;
   --color-clay-400: #d9a184;
   --color-clay-600: #b9704f;
 
+  /* 버터 — 볕 드는 자리 */
+  --color-butter-50: #faf6de;
+  --color-butter-100: #f6eec0;
+  --color-butter-700: #8a7533;
+
   /* 꽃 — 반응, 자랑 */
-  --color-bloom-100: #f8e3e6;
+  --color-bloom-100: #fde3e8;
   --color-bloom-400: #e3a3ad;
   --color-bloom-600: #c4707f;
 
@@ -69,7 +82,7 @@ html {
 }
 
 body {
-  background-color: var(--color-paper-100);
+  background-color: var(--color-grass-200);
   color: var(--color-ink-900);
   font-size: 1rem;
   line-height: 1.65;
@@ -78,16 +91,44 @@ body {
     "Malgun Gothic", system-ui, sans-serif;
 }
 
-/* 종이결. 화면 전체에 아주 옅게 깔아둔다. */
+/*
+ * 작은 밭.
+ * 위는 풀, 아래로 내려갈수록 흙. 가로로 짠 올을 겹쳐 돗자리처럼 보이게 하고,
+ * 그 위에 흙결을 얹는다. 한 장으로 고정해 두고 내용만 그 위를 지나간다.
+ */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.9;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.28'/%3E%3C/svg%3E");
+  background-color: var(--color-grass-200);
+  background-image:
+    /* 흙결 */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.3'/%3E%3C/svg%3E"),
+    /* 세로 올 */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0 1px,
+      transparent 1px 4px
+    ),
+    /* 가로 올 */
+    repeating-linear-gradient(
+      180deg,
+      rgba(90, 72, 44, 0.05) 0 2px,
+      transparent 2px 6px
+    ),
+    /* 풀에서 흙으로 */
+    linear-gradient(
+      180deg,
+      var(--color-grass-100) 0%,
+      var(--color-grass-200) 18%,
+      var(--color-grass-300) 34%,
+      var(--color-soil-200) 56%,
+      var(--color-soil-300) 78%,
+      var(--color-soil-400) 100%
+    );
+  background-size: 160px 160px, auto, auto, 100% 100%;
 }
 
 /* 내용은 종이결 위로 */
@@ -131,6 +172,39 @@ body > * {
   background-color: var(--color-moss-50);
 }
 
+/*
+ * 보송한 가장자리.
+ * 펠트 조각처럼 바깥으로 같은 색이 번지게 둔다.
+ * ::before 를 쓰므로 박음질(::after)과 겹치지 않는다.
+ */
+@utility fuzzy {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: currentColor;
+    opacity: 0.42;
+    filter: blur(7px);
+    pointer-events: none;
+  }
+}
+
+/* 박음질 변주 — 조각마다 다른 실로 두른 것처럼 */
+@utility stitched-dot {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.4rem;
+    border: 2.5px dotted color-mix(in srgb, currentColor 48%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
 @utility patch-fern {
   @apply patch stitched text-fern-700;
   background-color: var(--color-fern-50);
@@ -144,6 +218,46 @@ body > * {
 @utility patch-bloom {
   @apply patch stitched text-bloom-600;
   background-color: var(--color-bloom-100);
+}
+
+/*
+ * 짜놓은 들판.
+ * 가로 띠를 겹쳐 돗자리처럼 짠 뒤, 그 위에 작은 것들을 흩어 놓는다.
+ */
+@utility woven-field {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-patch);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.24) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(90, 72, 44, 0.055) 0 2px,
+      transparent 2px 5px
+    ),
+    linear-gradient(
+      180deg,
+      #eef3de 0%,
+      #e4edcb 26%,
+      #d7e4b4 48%,
+      #cbdca4 70%,
+      #c0d494 100%
+    );
+}
+
+/* 돗자리 가장자리의 색실 */
+@utility selvedge {
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-clay-600) 70%, transparent) 0 2px,
+    transparent 2px 4px,
+    color-mix(in srgb, var(--color-moss-700) 60%, transparent) 4px 6px,
+    transparent 6px 9px
+  );
 }
 
 /* ---------------------------------------------------------------------------

@@ -14,7 +14,7 @@ export default function CropCard({ crop }: { crop: Crop }) {
   return (
     <Link
       href={`/crop/${crop.id}`}
-      className={`patch stitched ${tint.wash} flex min-h-[88px] items-center gap-4 p-4 ${tint.line} ${
+      className={`patch fuzzy ${tint.stitch} ${tint.wash} flex min-h-[88px] items-center gap-4 p-4 ${tint.line} ${
         finished ? "opacity-70" : ""
       }`}
     >

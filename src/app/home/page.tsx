@@ -44,10 +44,26 @@ export default async function HomePage() {
   return (
     <>
       <main className="page">
-        <h1 className="text-xl font-bold text-moss-700">작은 농사</h1>
-        <p className="mt-2 text-2xl font-bold text-ink-900">
-          안녕하세요{nickname ? `, ${nickname}님` : ""}.
-        </p>
+        {/* 짜놓은 들판 한 폭. 아침에 밭을 내다보는 자리다. */}
+        <header className="woven-field px-5 py-6">
+          <div className="selvedge absolute inset-x-0 top-0 h-[5px]" aria-hidden />
+          <div className="selvedge absolute inset-x-0 bottom-0 h-[5px]" aria-hidden />
+
+          {/* 들판에 흩어둔 것들 */}
+          <span aria-hidden className="absolute top-3 right-6 text-sm opacity-80">☁️</span>
+          <span aria-hidden className="absolute top-9 right-16 text-xs opacity-70">🐝</span>
+          <span aria-hidden className="absolute bottom-7 right-7 text-sm opacity-85">🌳</span>
+          <span aria-hidden className="absolute bottom-3 right-20 text-xs opacity-85">🍄</span>
+          <span aria-hidden className="absolute bottom-4 left-6 text-xs opacity-80">🌱</span>
+
+          <p className="relative text-base font-bold text-moss-700">작은 농사</p>
+          <h1 className="relative mt-1 text-2xl font-bold text-ink-900">
+            안녕하세요{nickname ? `, ${nickname}님` : ""}.
+          </h1>
+          <p className="relative mt-1 text-base text-ink-700">
+            오늘도 들러주셨네요.
+          </p>
+        </header>
 
         <section className="mt-6">
           <h2 className="mb-3 text-xl font-bold text-ink-900">오늘 우리 농장</h2>
