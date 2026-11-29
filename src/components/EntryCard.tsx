@@ -2,7 +2,7 @@ import Link from "next/link";
 import AiAnswerView from "@/components/AiAnswerView";
 import ReactionButton from "@/components/ReactionButton";
 import { CropArt, WorkArt } from "@/components/art";
-import { formatDayLabel } from "@/lib/dates";
+import { formatDayLabel, growingLabel } from "@/lib/dates";
 import { cropTint } from "@/lib/crops";
 import { workTypeLabel, type EntryWithDetails } from "@/lib/types";
 
@@ -29,29 +29,54 @@ export default function EntryCard({
 
   return (
     <article className="patch penciled margin-rule py-4 pr-5 pl-[3.1rem]">
-      <header className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-        <span className="handwritten text-lg text-clay-600">
-          {formatDayLabel(entry.created_at)}
-        </span>
-
-        {showAuthor && entry.author?.nickname && (
-          <span className="text-sm text-ink-700">{entry.author.nickname}님</span>
-        )}
-
-        {showCrop && entry.crop && (
+      {/*
+        * 게시글 머리.
+        * 인스타그램에서 계정이 서듯, 여기서는 작물이 선다.
+        * 일지는 작물에 매여 있고 머리를 누르면 그 작물의 일지로 간다.
+        */}
+      {showCrop && entry.crop ? (
+        <header className="-ml-[1.5rem] flex items-center gap-2.5">
           <Link
             href={`/crop/${entry.crop.id}`}
-            className={`tag ${tint?.tile ?? "bg-moss-100 text-moss-700"}`}
+            className={`gingham sticker ${tint?.tile ?? "bg-moss-100 text-moss-700"} flex h-10 w-10 shrink-0 items-center justify-center`}
           >
-            <CropArt name={entry.crop.crop_name} className="h-3.5 w-3.5" />
-            {entry.crop.crop_name}
+            <CropArt name={entry.crop.crop_name} className="h-7 w-7" />
           </Link>
-        )}
 
-        {entry.visibility === "public" && !showAuthor && (
-          <span className="tag bg-bloom-100 text-bloom-600">공개</span>
-        )}
-      </header>
+          <span className="min-w-0 flex-1">
+            <Link
+              href={`/crop/${entry.crop.id}`}
+              className="block truncate text-base font-bold text-ink-900"
+            >
+              {entry.crop.crop_name}
+            </Link>
+            <span className="block text-xs text-ink-500">
+              {growingLabel(entry.crop.planted_at)}
+              {showAuthor && entry.author?.nickname
+                ? ` · ${entry.author.nickname}님`
+                : ""}
+            </span>
+          </span>
+
+          <span className="handwritten shrink-0 text-base text-clay-600">
+            {formatDayLabel(entry.created_at)}
+          </span>
+        </header>
+      ) : (
+        <header className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <span className="handwritten text-lg text-clay-600">
+            {formatDayLabel(entry.created_at)}
+          </span>
+
+          {showAuthor && entry.author?.nickname && (
+            <span className="text-sm text-ink-700">{entry.author.nickname}님</span>
+          )}
+
+          {entry.visibility === "public" && !showAuthor && (
+            <span className="tag bg-bloom-100 text-bloom-600">공개</span>
+          )}
+        </header>
+      )}
 
       {work && (
         <p className="mt-1.5 flex items-center gap-1.5 text-base font-semibold text-ink-900">

@@ -9,7 +9,7 @@ export const ENTRY_SELECT = `
   *,
   images:entry_images(*),
   ai_answers(*),
-  crop:crops!entries_crop_id_fkey(id, crop_name),
+  crop:crops!entries_crop_id_fkey(id, crop_name, planted_at),
   author:users!entries_user_id_fkey(id, nickname, profile_image_url),
   reactions(user_id)
 `;

@@ -118,7 +118,7 @@ export interface AiAnswer extends AiAnswerPayload {
 export interface EntryWithDetails extends Entry {
   images: EntryImage[];
   ai_answer: AiAnswer | null;
-  crop: Pick<Crop, "id" | "crop_name"> | null;
+  crop: Pick<Crop, "id" | "crop_name" | "planted_at"> | null;
   author: Pick<User, "id" | "nickname" | "profile_image_url"> | null;
   reaction_count: number;
   reacted_by_me: boolean;

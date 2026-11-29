@@ -53,43 +53,68 @@ export default async function CropDetailPage({ params }: Props) {
           ← 우리 농장
         </Link>
 
-        {/* 화분에 꽂아둔 이름표처럼 */}
+        {/*
+          * 작물 한 포기의 프로필.
+          * 작물이 계정이고 일지가 그 계정의 게시글이라, 머리에 작물을 세우고
+          * 심은 날 · 키운 지 · 남긴 기록 수를 나란히 둔다.
+          */}
         <header className={`patch stitched mt-3 p-5 ${tint.line}`}>
           <div className="flex items-center gap-4">
             <span
-              className={`gingham flex h-16 w-16 shrink-0 items-center justify-center ${tint.tile}`}
-              style={{ borderRadius: "var(--radius-patch-sm)" }}
+              className={`gingham sticker tilt-a flex h-[72px] w-[72px] shrink-0 items-center justify-center ${tint.tile}`}
             >
-              <CropArt name={crop.crop_name} className="h-11 w-11" />
+              <CropArt name={crop.crop_name} className="h-12 w-12" />
             </span>
-            <h1 className="text-2xl font-bold text-ink-900">
-              {crop.crop_name}
-            </h1>
-          </div>
 
-          <dl className="mt-5 flex gap-3">
-            {crop.planted_at && (
-              <div className="flex-1 bg-paper-200 px-4 py-3"
-                   style={{ borderRadius: "var(--radius-patch-sm)" }}>
-                <dt className="text-sm text-ink-700">심은 날</dt>
-                <dd className="handwritten text-xl text-ink-900">
-                  {formatDate(crop.planted_at)}
-                </dd>
-              </div>
-            )}
-            <div className="flex-1 bg-paper-200 px-4 py-3"
-                 style={{ borderRadius: "var(--radius-patch-sm)" }}>
-              <dt className="text-sm text-ink-700">키운 지</dt>
-              <dd className="handwritten text-xl text-ink-900">
+            <div className="min-w-0 flex-1">
+              <h1 className="truncate text-2xl font-bold text-ink-900">
+                {crop.crop_name}
+              </h1>
+              <p className="handwritten mt-0.5 text-lg text-clay-600">
                 {crop.status === "finished"
                   ? "농사 마침"
+                  : growingLabel(crop.planted_at)}
+              </p>
+            </div>
+          </div>
+
+          <dl className="mt-5 flex gap-2 text-center">
+            <div
+              className="flex-1 bg-paper-200 px-2 py-2.5"
+              style={{ borderRadius: "var(--radius-patch-sm)" }}
+            >
+              <dt className="text-xs text-ink-700">심은 날</dt>
+              <dd className="handwritten text-lg text-ink-900">
+                {crop.planted_at ? formatDate(crop.planted_at) : "—"}
+              </dd>
+            </div>
+            <div
+              className="flex-1 bg-paper-200 px-2 py-2.5"
+              style={{ borderRadius: "var(--radius-patch-sm)" }}
+            >
+              <dt className="text-xs text-ink-700">키운 지</dt>
+              <dd className="handwritten text-lg text-ink-900">
+                {crop.status === "finished"
+                  ? "마침"
                   : growingLabel(crop.planted_at).replace("심은 지 ", "")}
+              </dd>
+            </div>
+            <div
+              className="flex-1 bg-paper-200 px-2 py-2.5"
+              style={{ borderRadius: "var(--radius-patch-sm)" }}
+            >
+              <dt className="text-xs text-ink-700">남긴 기록</dt>
+              <dd className="handwritten text-lg text-ink-900">
+                {entries.length}개
               </dd>
             </div>
           </dl>
 
           {crop.memo && (
-            <p className="mt-4 rounded-2xl bg-paper-200 p-4 text-lg text-ink-700">
+            <p
+              className="mt-4 bg-paper-200 p-4 text-base text-ink-700"
+              style={{ borderRadius: "var(--radius-patch-sm)" }}
+            >
               {crop.memo}
             </p>
           )}
@@ -105,7 +130,9 @@ export default async function CropDetailPage({ params }: Props) {
         </div>
 
         <section className="mt-8">
-          <h2 className="mb-4 text-xl font-bold text-ink-900">농사 기록</h2>
+          <h2 className="handwritten mb-4 text-xl text-ink-900">
+            {crop.crop_name} 일지
+          </h2>
 
           {entries.length === 0 ? (
             <EmptyState
