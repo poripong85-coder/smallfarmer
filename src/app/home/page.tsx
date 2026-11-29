@@ -59,7 +59,7 @@ export default async function HomePage() {
           <Bee className="absolute top-10 right-20 h-5 w-5 opacity-90" />
           <Tree className="absolute right-7 bottom-4 h-7 w-7 opacity-90" />
 
-          <h1 className="relative text-xl font-bold text-ink-900">
+          <h1 className="relative text-lg font-bold text-ink-900">
             안녕하세요{nickname ? `, ${nickname}님` : ""}.
           </h1>
           <p className="relative mt-0.5 text-base text-ink-700">
@@ -89,7 +89,7 @@ export default async function HomePage() {
 
         {/* 작물일지가 올라오는 자리 */}
         <section className="mt-8">
-          <h2 className="mb-3 text-xl font-bold text-ink-900">내 작물일지</h2>
+          <h2 className="handwritten mb-3 text-xl text-ink-900">내 작물일지</h2>
 
           {entries.length === 0 ? (
             <EmptyState

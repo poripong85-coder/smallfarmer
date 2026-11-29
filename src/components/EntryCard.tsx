@@ -1,16 +1,17 @@
 import Link from "next/link";
 import AiAnswerView from "@/components/AiAnswerView";
 import ReactionButton from "@/components/ReactionButton";
+import { CropArt, WorkArt } from "@/components/art";
 import { formatDayLabel } from "@/lib/dates";
 import { cropTint } from "@/lib/crops";
-import { CropArt, WorkArt } from "@/components/art";
 import { workTypeLabel, type EntryWithDetails } from "@/lib/types";
 
 /**
- * 기록 한 칸. 작물 타임라인(명세 08)과 농사 이야기 피드(명세 10)에서 함께 쓴다.
- * 기록과 자랑을 같은 데이터로 처리하기 때문에 컴포넌트도 하나다.
+ * 일지 한 쪽.
  *
- * 공책에 사진을 붙이고 날짜를 적어둔 쪽처럼 보이게 한다.
+ * 공책을 흉내낸다. 왼쪽에 붉은 여백선을 긋고, 글은 줄 위에 앉히고,
+ * 날짜는 손으로 적은 것처럼 둔다. 사진은 테이프로 붙인다.
+ * 작물 타임라인(명세 08)과 친구농장(명세 10)에서 함께 쓴다.
  */
 export default function EntryCard({
   entry,
@@ -27,16 +28,14 @@ export default function EntryCard({
   const tint = entry.crop ? cropTint(entry.crop.crop_name) : null;
 
   return (
-    <article className="patch penciled p-5">
+    <article className="patch penciled margin-rule py-4 pr-5 pl-[3.1rem]">
       <header className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-        <span className="tag bg-paper-200 text-ink-700">
+        <span className="handwritten text-lg text-clay-600">
           {formatDayLabel(entry.created_at)}
         </span>
 
         {showAuthor && entry.author?.nickname && (
-          <span className="text-base text-ink-700">
-            {entry.author.nickname}님
-          </span>
+          <span className="text-sm text-ink-700">{entry.author.nickname}님</span>
         )}
 
         {showCrop && entry.crop && (
@@ -44,7 +43,7 @@ export default function EntryCard({
             href={`/crop/${entry.crop.id}`}
             className={`tag ${tint?.tile ?? "bg-moss-100 text-moss-700"}`}
           >
-            <CropArt name={entry.crop.crop_name} className="h-4 w-4" />
+            <CropArt name={entry.crop.crop_name} className="h-3.5 w-3.5" />
             {entry.crop.crop_name}
           </Link>
         )}
@@ -55,27 +54,27 @@ export default function EntryCard({
       </header>
 
       {work && (
-        <p className="mt-2.5 flex items-center gap-1.5 text-lg font-semibold text-ink-900">
-          <WorkArt type={entry.work_type ?? ""} className="h-6 w-6" />
+        <p className="mt-1.5 flex items-center gap-1.5 text-base font-semibold text-ink-900">
+          <WorkArt type={entry.work_type ?? ""} className="h-5 w-5" />
           {work}
         </p>
       )}
 
       {entry.images.length > 0 && (
         <ul
-          className={`mt-3 grid gap-2 ${
+          className={`mt-4 grid gap-3 ${
             entry.images.length === 1 ? "grid-cols-1" : "grid-cols-2"
           }`}
         >
-          {entry.images.map((image) => (
-            <li key={image.id}>
+          {entry.images.map((image, i) => (
+            <li key={image.id} className={`tape ${i % 2 ? "tilt-b" : "tilt-a"}`}>
               {/* Supabase Storage 공개 URL — 최적화 없이 그대로 띄운다 */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={image.image_url}
                 alt="농사 기록 사진"
                 loading="lazy"
-                className="w-full rounded-[0.9rem_1.05rem_0.95rem_1rem] object-cover"
+                className="w-full rounded-[0.5rem] border-4 border-paper-50 object-cover shadow-sm"
               />
             </li>
           ))}
@@ -83,14 +82,14 @@ export default function EntryCard({
       )}
 
       {entry.content && (
-        <p className="mt-3 text-lg leading-relaxed whitespace-pre-wrap text-ink-900">
+        <p className="ruled mt-3 whitespace-pre-wrap text-ink-900">
           {entry.content}
         </p>
       )}
 
       {entry.ai_answer && (
         <div className="patch-mist mt-4 p-4">
-          <p className="mb-3 text-base font-bold text-mist-600">
+          <p className="mb-3 text-sm font-bold text-mist-600">
             작은 농사 도우미 답변
           </p>
           <AiAnswerView

@@ -35,7 +35,7 @@ export default async function MyPage() {
         <h1 className="page-title">MY</h1>
 
         <section className="card mt-6">
-          <p className="text-2xl font-bold text-ink-900">
+          <p className="text-xl font-bold text-ink-900">
             {profile?.nickname?.trim() || "농부"}님
           </p>
           {profile?.region && (
@@ -61,7 +61,7 @@ export default async function MyPage() {
 
         <section className="card mt-4">
           <h2 className="text-lg font-bold text-ink-700">남긴 농사 기록</h2>
-          <p className="mt-1 text-2xl font-bold text-moss-700">
+          <p className="mt-1 text-xl font-bold text-moss-700">
             {entryCount ?? 0}개
           </p>
         </section>

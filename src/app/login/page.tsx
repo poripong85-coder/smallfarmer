@@ -22,7 +22,7 @@ export default async function LoginPage() {
             <CropArt name="새싹" className="h-10 w-10" />
           </span>
 
-          <h1 className="mt-6 text-3xl font-bold text-ink-900">작은 농사</h1>
+          <h1 className="handwritten mt-5 text-3xl text-ink-900">작은 농사</h1>
 
           <p className="mt-3 text-xl leading-relaxed text-ink-700">
             작은 농사를 짓는 사람들의

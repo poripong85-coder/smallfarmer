@@ -14,23 +14,23 @@ export default function CropStrip({ crops }: { crops: Crop[] }) {
 
   return (
     <ul className="-mx-5 flex gap-3 overflow-x-auto px-5 pb-1">
-      {crops.map((crop) => {
+      {crops.map((crop, i) => {
         const tint = cropTint(crop.crop_name);
         return (
           <li key={crop.id} className="shrink-0">
             <Link
               href={`/crop/${crop.id}`}
-              className="flex w-[72px] flex-col items-center gap-1.5"
+              className="flex w-[70px] flex-col items-center gap-1"
             >
               <span
-                className={`gingham sticker flex h-[68px] w-[68px] items-center justify-center ${tint.tile}`}
+                className={`gingham sticker ${i % 2 ? "tilt-b" : "tilt-a"} flex h-[64px] w-[64px] items-center justify-center ${tint.tile}`}
               >
                 <CropArt name={crop.crop_name} className="h-11 w-11" />
               </span>
-              <span className="w-full truncate text-center text-base font-semibold text-ink-900">
+              <span className="w-full truncate text-center text-sm font-semibold text-ink-900">
                 {crop.crop_name}
               </span>
-              <span className="text-sm text-ink-500">
+              <span className="handwritten text-sm text-clay-600">
                 {crop.status === "finished"
                   ? "마침"
                   : growingLabel(crop.planted_at).replace("심은 지 ", "")}

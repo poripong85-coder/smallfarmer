@@ -16,7 +16,7 @@ export default function CropCard({ crop }: { crop: Crop }) {
     <Link
       href={`/crop/${crop.id}`}
       // 오려낸 스티커처럼. 농사를 마친 작물은 채도만 낮춰 한 걸음 물러나게 둔다.
-      className={`sticker penciled ${tint.wash} flex min-h-[88px] items-center gap-4 p-4 ${tint.line} ${
+      className={`sticker penciled ${tint.wash} flex min-h-[80px] items-center gap-4 p-3.5 ${tint.line} ${
         finished ? "saturate-50" : ""
       }`}
     >
@@ -36,15 +36,15 @@ export default function CropCard({ crop }: { crop: Crop }) {
       )}
 
       <span className="min-w-0 flex-1">
-        <span className="block text-xl font-bold text-ink-900">
+        <span className="block text-lg font-bold text-ink-900">
           {crop.crop_name}
         </span>
-        <span className="block text-lg text-ink-700">
+        <span className="handwritten block text-base text-clay-600">
           {finished ? "농사 마침" : growingLabel(crop.planted_at)}
         </span>
       </span>
 
-      <span aria-hidden className="pr-1 text-2xl text-paper-300">
+      <span aria-hidden className="pr-1 text-xl text-paper-300">
         ›
       </span>
     </Link>

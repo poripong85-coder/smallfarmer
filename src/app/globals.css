@@ -66,11 +66,16 @@
   --color-bloom-400: #e3a3ad;
   --color-bloom-600: #c4707f;
 
-  /* 본문 최소 16px, 주요 정보 18~22px */
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.375rem;
+  /*
+   * 다이어리에 적는 글씨 크기로. 앞서보다 한 호씩 낮췄다.
+   * 그래도 본문은 15px 아래로 내려가지 않게 둔다.
+   */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.0625rem;
+  --text-2xl: 1.1875rem;
 
   /* 조각 모서리 — 네 귀를 살짝 다르게 줘서 손으로 오린 느낌을 낸다 */
   --radius-patch: 1.4rem 1.6rem 1.45rem 1.55rem;
@@ -84,11 +89,21 @@ html {
 body {
   background-color: var(--color-grass-200);
   color: var(--color-ink-900);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-size: 0.9375rem;
+  line-height: 1.7;
   font-family:
     "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Malgun Gothic", system-ui, sans-serif;
+}
+
+/*
+ * 손글씨는 날짜와 작은 이름표에만 쓴다.
+ * 본문까지 손글씨로 쓰면 읽기 나빠진다 — 적어둔 느낌만 내면 된다.
+ */
+@utility handwritten {
+  font-family: "Gaegu", "Nanum Pen Script", inherit;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 /*
@@ -203,6 +218,55 @@ body > * {
   }
 }
 
+/*
+ * 줄노트.
+ * 글줄 간격과 줄 간격을 똑같이 맞춰야 글씨가 줄 위에 앉는다.
+ */
+@utility ruled {
+  line-height: 1.75rem;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 1.7rem,
+    color-mix(in srgb, var(--color-mist-300) 40%, transparent) 1.7rem 1.75rem
+  );
+}
+
+/* 공책 왼쪽의 붉은 여백선 */
+@utility margin-rule {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 2.1rem;
+    width: 1px;
+    background-color: color-mix(in srgb, var(--color-clay-400) 55%, transparent);
+    pointer-events: none;
+  }
+}
+
+/* 종이를 붙여둔 테이프 한 조각 */
+@utility tape {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 72px;
+    height: 18px;
+    transform: translateX(-50%) rotate(-2.5deg);
+    background-color: color-mix(in srgb, var(--color-butter-100) 80%, transparent);
+    box-shadow: 0 1px 2px rgba(60, 70, 58, 0.08);
+    pointer-events: none;
+  }
+}
+
+/* 손으로 붙인 듯 조금씩 비뚤게 */
+@utility tilt-a { transform: rotate(-1.1deg); }
+@utility tilt-b { transform: rotate(0.8deg); }
+
 /* 깅엄 — 체크무늬 천 */
 @utility gingham {
   background-image:
@@ -310,7 +374,7 @@ body > * {
  * 누르는 것 — 최소 높이 54px (명세 19장)
  * ------------------------------------------------------------------------ */
 @utility btn {
-  @apply inline-flex min-h-[54px] w-full items-center justify-center gap-2
+  @apply inline-flex min-h-[50px] w-full items-center justify-center gap-2
          px-5 text-lg font-semibold transition
          active:scale-[0.99] disabled:opacity-45 disabled:active:scale-100;
   border-radius: var(--radius-patch);
@@ -349,8 +413,8 @@ body > * {
  * 고르는 것 — 작업 종류, 농장 형태, 작물
  * ------------------------------------------------------------------------ */
 @utility chip {
-  @apply inline-flex min-h-[48px] items-center justify-center gap-1.5
-         px-3.5 text-base font-medium transition;
+  @apply inline-flex min-h-[44px] items-center justify-center gap-1.5
+         px-3 text-base font-medium transition;
   border-radius: var(--radius-patch-sm);
   background-color: var(--color-paper-50);
   color: var(--color-ink-700);
@@ -371,7 +435,7 @@ body > * {
 }
 
 @utility field {
-  @apply min-h-[54px] w-full px-4 text-lg outline-none transition;
+  @apply min-h-[50px] w-full px-3.5 text-lg outline-none transition;
   border-radius: var(--radius-patch-sm);
   background-color: var(--color-paper-50);
   color: var(--color-ink-900);

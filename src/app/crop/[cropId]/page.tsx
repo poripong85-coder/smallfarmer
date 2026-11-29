@@ -62,7 +62,7 @@ export default async function CropDetailPage({ params }: Props) {
             >
               <CropArt name={crop.crop_name} className="h-11 w-11" />
             </span>
-            <h1 className="text-3xl font-bold text-ink-900">
+            <h1 className="text-2xl font-bold text-ink-900">
               {crop.crop_name}
             </h1>
           </div>
@@ -71,16 +71,16 @@ export default async function CropDetailPage({ params }: Props) {
             {crop.planted_at && (
               <div className="flex-1 bg-paper-200 px-4 py-3"
                    style={{ borderRadius: "var(--radius-patch-sm)" }}>
-                <dt className="text-base text-ink-700">심은 날</dt>
-                <dd className="text-xl font-semibold text-ink-900">
+                <dt className="text-sm text-ink-700">심은 날</dt>
+                <dd className="handwritten text-xl text-ink-900">
                   {formatDate(crop.planted_at)}
                 </dd>
               </div>
             )}
             <div className="flex-1 bg-paper-200 px-4 py-3"
                  style={{ borderRadius: "var(--radius-patch-sm)" }}>
-              <dt className="text-base text-ink-700">키운 지</dt>
-              <dd className="text-xl font-semibold text-ink-900">
+              <dt className="text-sm text-ink-700">키운 지</dt>
+              <dd className="handwritten text-xl text-ink-900">
                 {crop.status === "finished"
                   ? "농사 마침"
                   : growingLabel(crop.planted_at).replace("심은 지 ", "")}
