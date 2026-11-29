@@ -46,11 +46,20 @@ export default async function CropDetailPage({ params }: Props) {
   const entries = await fetchCropEntries(supabase, crop.id, user.id);
   const tint = cropTint(crop.crop_name);
 
+  // 남의 작물이면 공개된 일지만 보이고 쓰기 버튼은 두지 않는다.
+  const { data: mine } = await supabase.rpc("is_my_crop", {
+    target_crop_id: crop.id,
+  });
+  const isMine = mine === true;
+
   return (
     <>
       <main className="page">
-        <Link href="/home" className="text-lg text-ink-700">
-          ← 우리 농장
+        <Link
+          href={isMine ? "/journal" : "/feed"}
+          className="text-base text-ink-700"
+        >
+          ← {isMine ? "작물일지" : "친구농장"}
         </Link>
 
         {/*
@@ -120,14 +129,19 @@ export default async function CropDetailPage({ params }: Props) {
           )}
         </header>
 
-        <div className="mt-6 grid gap-3">
-          <Link href={`/entry/new?cropId=${crop.id}`} className="btn-primary">
-            기록하기
-          </Link>
-          <Link href={`/question/new?cropId=${crop.id}`} className="btn-secondary">
-            사진으로 물어보기
-          </Link>
-        </div>
+        {isMine && (
+          <div className="mt-6 grid gap-3">
+            <Link href={`/entry/new?cropId=${crop.id}`} className="btn-primary">
+              기록하기
+            </Link>
+            <Link
+              href={`/question/new?cropId=${crop.id}`}
+              className="btn-secondary"
+            >
+              사진으로 물어보기
+            </Link>
+          </div>
+        )}
 
         <section className="mt-8">
           <h2 className="handwritten mb-4 text-xl text-ink-900">
@@ -135,12 +149,20 @@ export default async function CropDetailPage({ params }: Props) {
           </h2>
 
           {entries.length === 0 ? (
-            <EmptyState
-              title="아직 농사 기록이 없어요."
-              description="오늘 모습을 사진으로 남겨보세요."
-              ctaLabel="오늘 농사 기록하기"
-              ctaHref={`/entry/new?cropId=${crop.id}`}
-            />
+            isMine ? (
+              <EmptyState
+                title="아직 농사 기록이 없어요."
+                description="오늘 모습을 사진으로 남겨보세요."
+                ctaLabel="오늘 농사 기록하기"
+                ctaHref={`/entry/new?cropId=${crop.id}`}
+              />
+            ) : (
+              <div className="card text-center">
+                <p className="text-lg font-bold text-ink-900">
+                  아직 공개된 일지가 없어요.
+                </p>
+              </div>
+            )
           ) : (
             <ul className="space-y-4">
               {entries.map((entry) => (

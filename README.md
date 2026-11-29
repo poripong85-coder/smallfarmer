@@ -148,6 +148,10 @@ POST   /api/entries/:id/reaction         잘 키우셨어요
 DELETE /api/entries/:id/reaction         반응 취소
 
 POST   /api/ai/crop-question             사진으로 물어보기
+
+PATCH  /api/profile                      닉네임·지역 (가입 1걸음)
+POST   /api/farmers/:id/follow           그 농장 팔로우
+DELETE /api/farmers/:id/follow           팔로우 취소
 ```
 
 ---

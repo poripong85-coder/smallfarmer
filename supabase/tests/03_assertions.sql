@@ -175,6 +175,68 @@ begin
 exception when insufficient_privilege then null;
 end $$;
 
+-- ===========================================================================
+-- 팔로우
+-- ===========================================================================
+set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
+
+-- B 가 A 를 팔로우한다
+insert into follows (follower_id, following_id)
+values ('22222222-2222-2222-2222-222222222222',
+        '11111111-1111-1111-1111-111111111111');
+
+select assert(
+  (select count(*) from follows) = 1,
+  '팔로우가 저장돼야 한다'
+);
+
+do $$
+begin
+  insert into follows (follower_id, following_id)
+  values ('22222222-2222-2222-2222-222222222222',
+          '11111111-1111-1111-1111-111111111111');
+  raise exception '같은 사람을 두 번 팔로우할 수 있었다'
+    using errcode = 'triggered_action_exception';
+exception when unique_violation then null;
+end $$;
+
+do $$
+begin
+  insert into follows (follower_id, following_id)
+  values ('22222222-2222-2222-2222-222222222222',
+          '22222222-2222-2222-2222-222222222222');
+  raise exception '자기 자신을 팔로우할 수 있었다'
+    using errcode = 'triggered_action_exception';
+exception when check_violation then null;
+end $$;
+
+do $$
+begin
+  -- 남의 이름으로 팔로우를 만들 수 없다
+  insert into follows (follower_id, following_id)
+  values ('11111111-1111-1111-1111-111111111111',
+          '22222222-2222-2222-2222-222222222222');
+  raise exception 'B 가 A 의 이름으로 팔로우를 만들 수 있었다'
+    using errcode = 'triggered_action_exception';
+exception when insufficient_privilege then null;
+end $$;
+
+-- A 는 B 의 팔로우를 취소할 수 없다
+set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';
+do $$
+declare removed int;
+begin
+  with d as (delete from follows returning 1)
+  select count(*) into removed from d;
+  perform assert(removed = 0, 'A 가 B 의 팔로우를 지울 수 있었다');
+end $$;
+
+-- 팔로워 수는 서로 보여야 한다
+select assert(
+  (select count(*) from follows) = 1,
+  '팔로우 관계는 서로 볼 수 있어야 한다'
+);
+
 reset role;
 \o
 \echo ''

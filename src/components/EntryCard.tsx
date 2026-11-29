@@ -52,9 +52,17 @@ export default function EntryCard({
             </Link>
             <span className="block text-xs text-ink-500">
               {growingLabel(entry.crop.planted_at)}
-              {showAuthor && entry.author?.nickname
-                ? ` · ${entry.author.nickname}님`
-                : ""}
+              {showAuthor && entry.author?.nickname && (
+                <>
+                  {" · "}
+                  <Link
+                    href={`/farmer/${entry.author.id}`}
+                    className="font-semibold text-moss-700 underline underline-offset-2"
+                  >
+                    {entry.author.nickname}님
+                  </Link>
+                </>
+              )}
             </span>
           </span>
 
@@ -69,7 +77,12 @@ export default function EntryCard({
           </span>
 
           {showAuthor && entry.author?.nickname && (
-            <span className="text-sm text-ink-700">{entry.author.nickname}님</span>
+            <Link
+              href={`/farmer/${entry.author.id}`}
+              className="text-sm font-semibold text-moss-700 underline underline-offset-2"
+            >
+              {entry.author.nickname}님
+            </Link>
           )}
 
           {entry.visibility === "public" && !showAuthor && (

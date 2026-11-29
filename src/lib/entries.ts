@@ -55,16 +55,30 @@ export async function fetchCropEntries(
   return (data ?? []).map((row) => mapEntry(row as RawEntry, viewerId));
 }
 
-/** 다른 사람들의 작은 농사 — 공개된 기록만 (명세 10) */
+/**
+ * 친구농장 — 공개된 일지.
+ *
+ * authorIds 를 주면 그 사람들의 일지만 가져온다 (팔로잉).
+ * 주지 않으면 공개된 것 전부 가져온다 (둘러보기).
+ * 어느 쪽이든 내 일지는 빼둔다 — 내 것은 홈에서 본다.
+ */
 export async function fetchFeed(
   supabase: SupabaseClient,
   viewerId: string | null,
   limit = 30,
+  authorIds?: string[],
 ): Promise<EntryWithDetails[]> {
-  const { data, error } = await supabase
+  if (authorIds && authorIds.length === 0) return [];
+
+  let query = supabase
     .from("entries")
     .select(ENTRY_SELECT)
-    .eq("visibility", "public")
+    .eq("visibility", "public");
+
+  if (authorIds) query = query.in("user_id", authorIds);
+  if (viewerId) query = query.neq("user_id", viewerId);
+
+  const { data, error } = await query
     .order("created_at", { ascending: false })
     .limit(limit);
 

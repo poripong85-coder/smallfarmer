@@ -10,7 +10,8 @@ export type AnalyticsEvent =
   | "ai_question_created"
   | "ai_answer_viewed"
   | "entry_public_enabled"
-  | "feed_reaction_created";
+  | "feed_reaction_created"
+  | "farm_followed";
 
 export function track(
   event: AnalyticsEvent,
