@@ -12,12 +12,12 @@
  */
 @theme {
   /* 밭 — 풀과 흙. 이 색이 바탕이 된다. */
-  --color-grass-100: #dde9bd;
-  --color-grass-200: #cfe0a6;
-  --color-grass-300: #bed391;
-  --color-soil-200: #d3bf98;
-  --color-soil-300: #c0a67c;
-  --color-soil-400: #ab8d64;
+  --color-grass-100: #eef4e2;
+  --color-grass-200: #e4eed2;
+  --color-grass-300: #d8e6bf;
+  --color-soil-200: #e8dcc6;
+  --color-soil-300: #ddcdb0;
+  --color-soil-400: #d0bc99;
 
   /* 종이 — 밭 위에 올려두는 조각 */
   --color-paper-50: #fdfbf5;
@@ -31,7 +31,7 @@
   --color-ink-500: #828d7c;
 
   /* 이끼 — 잎, 기본 행동 */
-  --color-moss-50: #eef4e8;
+  --color-moss-50: #e9f3dc;
   --color-moss-100: #d8edc6;
   --color-moss-200: #c3dbb4;
   --color-moss-400: #94b884;
@@ -39,25 +39,25 @@
   --color-moss-700: #4a6e3e;
 
   /* 고사리 — 잎의 다른 결 */
-  --color-fern-50: #eaf3ef;
+  --color-fern-50: #e0f2e9;
   --color-fern-100: #cbeadd;
   --color-fern-600: #4f8671;
   --color-fern-700: #3d6b59;
 
   /* 물안개 — 물주기, 비 */
-  --color-mist-50: #eef3f7;
+  --color-mist-50: #e4f0f9;
   --color-mist-100: #d4e9f5;
   --color-mist-300: #aecadd;
   --color-mist-600: #5d87a3;
 
   /* 흙 — 수확, 열매 */
-  --color-clay-50: #f9efe7;
+  --color-clay-50: #fdece0;
   --color-clay-100: #fbe0cd;
   --color-clay-400: #d9a184;
   --color-clay-600: #b9704f;
 
   /* 버터 — 볕 드는 자리 */
-  --color-butter-50: #faf6de;
+  --color-butter-50: #fbf3d2;
   --color-butter-100: #f6eec0;
   --color-butter-700: #8a7533;
 
@@ -104,19 +104,19 @@ body::before {
   pointer-events: none;
   background-color: var(--color-grass-200);
   background-image:
-    /* 흙결 */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.3'/%3E%3C/svg%3E"),
+    /* 색연필 결 — 가로로 눕힌 성긴 결 */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55 1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)' opacity='0.26'/%3E%3C/svg%3E"),
     /* 세로 올 */
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.16) 0 1px,
-      transparent 1px 4px
+      rgba(255, 255, 255, 0.3) 0 1px,
+      transparent 1px 5px
     ),
     /* 가로 올 */
     repeating-linear-gradient(
       180deg,
-      rgba(90, 72, 44, 0.05) 0 2px,
-      transparent 2px 6px
+      rgba(90, 72, 44, 0.035) 0 2px,
+      transparent 2px 7px
     ),
     /* 풀에서 흙으로 */
     linear-gradient(
@@ -128,7 +128,7 @@ body::before {
       var(--color-soil-300) 78%,
       var(--color-soil-400) 100%
     );
-  background-size: 160px 160px, auto, auto, 100% 100%;
+  background-size: 180px 180px, auto, auto, 100% 100%;
 }
 
 /* 내용은 종이결 위로 */
@@ -170,6 +170,52 @@ body > * {
 @utility patch-moss {
   @apply patch stitched text-moss-700;
   background-color: var(--color-moss-50);
+}
+
+/*
+ * 오려낸 스티커.
+ * 그림 둘레에 흰 종이를 조금 남기고 자른 것처럼 테두리를 두른다.
+ */
+@utility sticker {
+  position: relative;
+  border-radius: var(--radius-patch);
+  box-shadow:
+    0 0 0 5px var(--color-paper-50),
+    0 2px 3px rgba(60, 70, 58, 0.06),
+    0 10px 22px -14px rgba(60, 70, 58, 0.3);
+}
+
+/* 색연필로 칠한 면 */
+@utility penciled {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6 1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23c)' opacity='0.22'/%3E%3C/svg%3E");
+    background-size: 120px 120px;
+  }
+}
+
+/* 깅엄 — 체크무늬 천 */
+@utility gingham {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, currentColor 16%, transparent) 0 9px,
+      transparent 9px 18px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      color-mix(in srgb, currentColor 16%, transparent) 0 9px,
+      transparent 9px 18px
+    );
 }
 
 /*
@@ -241,11 +287,11 @@ body > * {
     ),
     linear-gradient(
       180deg,
-      #eef3de 0%,
-      #e4edcb 26%,
-      #d7e4b4 48%,
-      #cbdca4 70%,
-      #c0d494 100%
+      #f4f7e8 0%,
+      #ecf2dc 26%,
+      #e2ebcb 48%,
+      #d8e5bd 70%,
+      #cfdfb0 100%
     );
 }
 

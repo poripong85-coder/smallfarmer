@@ -26,7 +26,7 @@ export default function EntryCard({
   const tint = entry.crop ? cropTint(entry.crop.crop_name) : null;
 
   return (
-    <article className="patch p-5">
+    <article className="patch penciled p-5">
       <header className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
         <span className="tag bg-paper-200 text-ink-700">
           {formatDayLabel(entry.created_at)}

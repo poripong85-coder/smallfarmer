@@ -29,28 +29,58 @@ export function cropEmoji(cropName: string): string {
 }
 
 /**
- * 작물마다 다른 색 조각으로 보이게 한다.
- * 스티커 한 장씩 붙여 모은 것처럼 보이라고 이름으로 색을 고정한다.
- * (같은 작물은 언제 봐도 같은 색이어야 한다)
+ * 작물마다 다른 색 조각.
+ * 스티커 한 장씩 붙여 모은 것처럼 보이게 한다.
  *
- * 잎을 키우는 기록장이니 초록이 주인이고, 물빛과 흙빛은 가끔 섞는다.
+ * 색은 이름으로 해시하지 않고 하나씩 정해뒀다.
+ * 해시는 한글 열다섯 낱말을 여섯 칸에 고르게 못 나눠서 두어 색이 아예 안 나왔고,
+ * 무엇보다 옥수수는 노랗고 토마토는 붉은 편이 보기에 낫다.
+ * 목록에 없는 작물만 이름으로 색을 고른다.
+ *
+ * 잎을 키우는 기록장이니 초록이 주인이고, 물빛·흙빛·볕빛을 섞는다.
  * 분홍은 작물에 쓰지 않는다 — 반응과 공개 표시에만 남겨둔다.
  */
-const TINTS = [
-  { wash: "bg-moss-50", tile: "bg-moss-100 text-moss-700", line: "text-moss-700", stitch: "stitched" },
-  { wash: "bg-fern-50", tile: "bg-fern-100 text-fern-700", line: "text-fern-700", stitch: "stitched-dot" },
-  { wash: "bg-butter-50", tile: "bg-butter-100 text-butter-700", line: "text-butter-700", stitch: "stitched" },
-  { wash: "bg-mist-50", tile: "bg-mist-100 text-mist-600", line: "text-mist-600", stitch: "stitched-dot" },
-  { wash: "bg-moss-50", tile: "bg-moss-200 text-moss-700", line: "text-moss-700", stitch: "stitched" },
-  { wash: "bg-clay-50", tile: "bg-clay-100 text-clay-600", line: "text-clay-600", stitch: "stitched-dot" },
-] as const;
+const TINTS = {
+  moss: { wash: "bg-moss-50", tile: "bg-moss-200 text-moss-700", line: "text-moss-700" },
+  fern: { wash: "bg-fern-50", tile: "bg-fern-100 text-fern-700", line: "text-fern-700" },
+  mist: { wash: "bg-mist-50", tile: "bg-mist-100 text-mist-600", line: "text-mist-600" },
+  clay: { wash: "bg-clay-50", tile: "bg-clay-100 text-clay-600", line: "text-clay-600" },
+  butter: { wash: "bg-butter-50", tile: "bg-butter-100 text-butter-700", line: "text-butter-700" },
+} as const;
 
-export function cropTint(cropName: string): (typeof TINTS)[number] {
-  // 한글은 코드값이 몰려 있어서 단순 합으로는 색이 치우친다. 섞어서 흩트린다.
-  let h = 2166136261;
+type TintName = keyof typeof TINTS;
+
+/** 기본 작물은 제 색을 따라간다. */
+const CROP_TINTS: Record<string, TintName> = {
+  고추: "fern",
+  오이: "fern",
+  파: "fern",
+  상추: "moss",
+  깻잎: "moss",
+  호박: "moss",
+  배추: "mist",
+  가지: "mist",
+  토마토: "clay",
+  고구마: "clay",
+  딸기: "clay",
+  감자: "butter",
+  마늘: "butter",
+  양파: "butter",
+  옥수수: "butter",
+};
+
+const FALLBACK: TintName[] = ["moss", "fern", "mist", "clay", "butter"];
+
+export function cropTint(cropName: string): (typeof TINTS)[TintName] {
+  const named = CROP_TINTS[cropName.trim()];
+  if (named) return TINTS[named];
+
+  // 직접 입력한 작물은 이름으로 고르되, 같은 이름은 늘 같은 색이 되게 한다.
+  let h = 0;
   for (let i = 0; i < cropName.length; i += 1) {
-    h ^= cropName.charCodeAt(i);
-    h = Math.imul(h, 16777619);
+    h = Math.imul(h ^ cropName.charCodeAt(i), 2654435761);
+    h = (h << 13) | (h >>> 19);
   }
-  return TINTS[Math.abs(h) % TINTS.length];
+  h ^= h >>> 16;
+  return TINTS[FALLBACK[Math.abs(h) % FALLBACK.length]];
 }

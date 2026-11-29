@@ -14,9 +14,10 @@ export default function CropCard({ crop }: { crop: Crop }) {
   return (
     <Link
       href={`/crop/${crop.id}`}
-      // 농사를 마친 작물은 번지는 가장자리를 빼고 한 걸음 물러나 보이게 한다.
-      // (흐리게만 하면 번진 가장자리까지 같이 흐려져 흙 위에서 탁해진다)
-      className={`patch ${finished ? "saturate-50" : "fuzzy"} ${tint.stitch} ${tint.wash} flex min-h-[88px] items-center gap-4 p-4 ${tint.line}`}
+      // 오려낸 스티커처럼. 농사를 마친 작물은 채도만 낮춰 한 걸음 물러나게 둔다.
+      className={`sticker penciled ${tint.wash} flex min-h-[88px] items-center gap-4 p-4 ${tint.line} ${
+        finished ? "saturate-50" : ""
+      }`}
     >
       {crop.cover_image_url ? (
         // eslint-disable-next-line @next/next/no-img-element

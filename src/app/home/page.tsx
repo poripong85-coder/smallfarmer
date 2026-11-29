@@ -45,7 +45,7 @@ export default async function HomePage() {
     <>
       <main className="page">
         {/* 짜놓은 들판 한 폭. 아침에 밭을 내다보는 자리다. */}
-        <header className="woven-field px-5 py-6">
+        <header className="woven-field penciled px-5 py-6">
           <div className="selvedge absolute inset-x-0 top-0 h-[5px]" aria-hidden />
           <div className="selvedge absolute inset-x-0 bottom-0 h-[5px]" aria-hidden />
 
