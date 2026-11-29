@@ -5,6 +5,7 @@ import { useState } from "react";
 import PhotoPicker from "@/components/PhotoPicker";
 import { track } from "@/lib/analytics";
 import { CROP_PRESETS } from "@/lib/crops";
+import { CropArt } from "@/components/art";
 import { uploadCropPhoto } from "@/lib/image";
 import { todayInputValue } from "@/lib/dates";
 
@@ -15,7 +16,7 @@ import { todayInputValue } from "@/lib/dates";
 export default function CropForm({
   userId,
   /** 온보딩에서는 등록 후 바로 첫 기록을 남기도록 작물 화면으로 보낸다. */
-  nextHref = "/farm",
+  nextHref = "/home",
 }: {
   userId: string;
   nextHref?: string;
@@ -83,7 +84,7 @@ export default function CropForm({
               aria-pressed={!custom && cropName === preset.name}
               className={`chip ${!custom && cropName === preset.name ? "chip-on" : ""}`}
             >
-              <span aria-hidden>{preset.emoji}</span>
+              <CropArt name={preset.name} className="h-5 w-5" />
               {preset.name}
             </button>
           ))}

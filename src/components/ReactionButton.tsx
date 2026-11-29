@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { track } from "@/lib/analytics";
+import { Heart } from "@/components/art";
 
 /** 명세 10장 — 댓글은 없고 반응만. 문구는 '잘 키우셨어요'. */
 export default function ReactionButton({
@@ -56,7 +57,7 @@ export default function ReactionButton({
           : undefined
       }
     >
-      <span aria-hidden>❤️</span>
+      <Heart className="h-5 w-5" />
       <span>잘 키우셨어요</span>
       {count > 0 && <span className="tabular-nums">{count}</span>}
     </button>

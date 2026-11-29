@@ -13,8 +13,8 @@ export default async function NewCropPage() {
   return (
     <>
       <main className="page">
-        <Link href="/farm" className="text-lg text-ink-700">
-          ← 내 농장
+        <Link href="/home" className="text-lg text-ink-700">
+          ← 우리 농장
         </Link>
         <h1 className="page-title mt-3 mb-8">작물 등록하기</h1>
         <CropForm userId={user.id} nextHref="crop" />

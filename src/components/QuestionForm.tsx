@@ -99,7 +99,7 @@ export default function QuestionForm({
           files={photos}
           onChange={setPhotos}
           max={2}
-          label="📷 사진 찍기 / 앨범에서 고르기"
+          label="사진 찍기 / 앨범에서 고르기"
         />
       </div>
 

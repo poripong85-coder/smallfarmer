@@ -4,9 +4,9 @@ import EntryCard from "@/components/EntryCard";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { fetchFeed } from "@/lib/entries";
 
-export const metadata = { title: "농사 이야기 · 작은 농사" };
+export const metadata = { title: "친구농장 · 작은 농사" };
 
-/** 10 농사 이야기 Feed — 공개 설정된 기록만 (명세 10) */
+/** 친구농장 — 다른 사람이 공개한 기록만 (명세 10) */
 export default async function FeedPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
@@ -17,7 +17,7 @@ export default async function FeedPage() {
   return (
     <>
       <main className="page">
-        <h1 className="page-title">농사 이야기</h1>
+        <h1 className="page-title">친구농장</h1>
         <p className="mt-1 mb-6 text-lg text-ink-700">
           다른 분들이 공개한 농사 기록이에요.
         </p>

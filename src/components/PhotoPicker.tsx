@@ -10,7 +10,7 @@ export default function PhotoPicker({
   files,
   onChange,
   max = 3,
-  label = "📷 사진 찍기 / 앨범에서 고르기",
+  label = "사진 찍기 / 앨범에서 고르기",
 }: {
   files: File[];
   onChange: (files: File[]) => void;

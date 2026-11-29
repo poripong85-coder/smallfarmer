@@ -8,6 +8,7 @@ import { track } from "@/lib/analytics";
 import { todayInputValue } from "@/lib/dates";
 import { uploadCropPhotos } from "@/lib/image";
 import { WORK_TYPES, type Crop, type WorkType } from "@/lib/types";
+import { WorkArt } from "@/components/art";
 
 /**
  * 07 농사 기록 작성 (명세 04).
@@ -116,7 +117,7 @@ export default function EntryForm({
               aria-pressed={workType === work.value}
               className={`chip ${workType === work.value ? "chip-on" : ""}`}
             >
-              <span aria-hidden>{work.emoji}</span>
+              <WorkArt type={work.value} className="h-5 w-5" />
               {work.label}
             </button>
           ))}

@@ -2,8 +2,9 @@ import Link from "next/link";
 import AiAnswerView from "@/components/AiAnswerView";
 import ReactionButton from "@/components/ReactionButton";
 import { formatDayLabel } from "@/lib/dates";
-import { cropEmoji, cropTint } from "@/lib/crops";
-import { workTypeEmoji, workTypeLabel, type EntryWithDetails } from "@/lib/types";
+import { cropTint } from "@/lib/crops";
+import { CropArt, WorkArt } from "@/components/art";
+import { workTypeLabel, type EntryWithDetails } from "@/lib/types";
 
 /**
  * 기록 한 칸. 작물 타임라인(명세 08)과 농사 이야기 피드(명세 10)에서 함께 쓴다.
@@ -43,7 +44,7 @@ export default function EntryCard({
             href={`/crop/${entry.crop.id}`}
             className={`tag ${tint?.tile ?? "bg-moss-100 text-moss-700"}`}
           >
-            <span aria-hidden>{cropEmoji(entry.crop.crop_name)}</span>
+            <CropArt name={entry.crop.crop_name} className="h-4 w-4" />
             {entry.crop.crop_name}
           </Link>
         )}
@@ -54,8 +55,9 @@ export default function EntryCard({
       </header>
 
       {work && (
-        <p className="mt-2.5 text-lg font-semibold text-ink-900">
-          <span aria-hidden>{workTypeEmoji(entry.work_type)}</span> {work}
+        <p className="mt-2.5 flex items-center gap-1.5 text-lg font-semibold text-ink-900">
+          <WorkArt type={entry.work_type ?? ""} className="h-6 w-6" />
+          {work}
         </p>
       )}
 
@@ -89,7 +91,7 @@ export default function EntryCard({
       {entry.ai_answer && (
         <div className="patch-mist mt-4 p-4">
           <p className="mb-3 text-base font-bold text-mist-600">
-            🌾 작은 농사 도우미 답변
+            작은 농사 도우미 답변
           </p>
           <AiAnswerView
             answer={{

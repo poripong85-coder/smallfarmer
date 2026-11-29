@@ -1,6 +1,6 @@
 "use client";
 
-import { cropEmoji } from "@/lib/crops";
+import { CropArt } from "@/components/art";
 import type { Crop } from "@/lib/types";
 
 /** 작물 선택 — 명세 05 STEP 2 */
@@ -23,7 +23,7 @@ export default function CropSelect({
           aria-pressed={value === crop.id}
           className={`chip ${value === crop.id ? "chip-on" : ""}`}
         >
-          <span aria-hidden>{cropEmoji(crop.crop_name)}</span>
+          <CropArt name={crop.crop_name} className="h-5 w-5" />
           {crop.crop_name}
         </button>
       ))}

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { cropEmoji, cropTint } from "@/lib/crops";
+import { cropTint } from "@/lib/crops";
+import { CropArt } from "@/components/art";
 import { growingLabel } from "@/lib/dates";
 import type { Crop } from "@/lib/types";
 
@@ -28,10 +29,9 @@ export default function CropCard({ crop }: { crop: Crop }) {
         />
       ) : (
         <span
-          aria-hidden
-          className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[0.9rem_1.05rem_0.95rem_1rem] text-[28px] ${tint.tile}`}
+          className={`flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[0.9rem_1.05rem_0.95rem_1rem] ${tint.tile}`}
         >
-          {cropEmoji(crop.crop_name)}
+          <CropArt name={crop.crop_name} className="h-10 w-10" />
         </span>
       )}
 

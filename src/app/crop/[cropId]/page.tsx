@@ -48,8 +48,8 @@ export default async function CropDetailPage({ params }: Props) {
   return (
     <>
       <main className="page">
-        <Link href="/farm" className="text-lg text-ink-700">
-          ← 내 농장
+        <Link href="/home" className="text-lg text-ink-700">
+          ← 우리 농장
         </Link>
 
         {/* 화분에 꽂아둔 이름표처럼 */}
@@ -97,10 +97,10 @@ export default async function CropDetailPage({ params }: Props) {
 
         <div className="mt-6 grid gap-3">
           <Link href={`/entry/new?cropId=${crop.id}`} className="btn-primary">
-            ✏️ 기록하기
+            기록하기
           </Link>
           <Link href={`/question/new?cropId=${crop.id}`} className="btn-secondary">
-            📷 사진으로 물어보기
+            사진으로 물어보기
           </Link>
         </div>
 

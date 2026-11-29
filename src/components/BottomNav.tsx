@@ -4,14 +4,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 /**
- * 명세 11장 — 하단 내비게이션은 4개만.
- * 글자만 둔다. 그림을 빼니 한결 조용하고, 아이콘만 쓰지 말라는 원칙에도 맞는다.
+ * 아래는 세 칸만 둔다.
+ *   홈      — 내 농장. 오늘 밭이 어떤지.
+ *   농사일지 — 내가 남긴 기록 전부.
+ *   친구농장 — 다른 사람이 공개한 기록.
+ *
+ * 로그인과 농장 만들기는 들어오기 전에 한 번 거치는 길이라 여기 두지 않고,
+ * 내 정보는 홈 머리글에서 연다.
+ * 글자만 둔다 — 그림을 빼니 조용하고, 아이콘만 쓰지 말라는 원칙에도 맞는다.
  */
 const TABS = [
   { href: "/home", label: "홈" },
-  { href: "/farm", label: "내 농장" },
-  { href: "/feed", label: "농사 이야기" },
-  { href: "/my", label: "MY" },
+  { href: "/journal", label: "농사일지" },
+  { href: "/feed", label: "친구농장" },
 ];
 
 export default function BottomNav() {

@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import BottomNav from "@/components/BottomNav";
+import CropCard from "@/components/CropCard";
 import EmptyState from "@/components/EmptyState";
-import EntryCard from "@/components/EntryCard";
+import { Bee, Cloud, Mushroom, Tree } from "@/components/art";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { getOnboardingStep, onboardingPath } from "@/lib/onboarding";
-import { fetchFeed, fetchRecentEntries } from "@/lib/entries";
-import { cropEmoji, cropTint } from "@/lib/crops";
-import { growingLabel } from "@/lib/dates";
-import type { Crop } from "@/lib/types";
+import type { Crop, Farm } from "@/lib/types";
 
 export const metadata = { title: "작은 농사" };
 
-/** 04 Home — SNS 피드보다 내 농사를 먼저 보여준다 (명세 09). */
+/**
+ * 홈 — 내 농장.
+ * 들어오면 오늘 밭이 어떤지부터 보이고, 바로 기록하거나 물어볼 수 있다.
+ * 남긴 기록 전부는 농사일지로, 남의 밭은 친구농장으로 나눠 두었다.
+ */
 export default async function HomePage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
@@ -22,23 +24,26 @@ export default async function HomePage() {
 
   const supabase = await createClient();
 
-  const [{ data: profile }, { data: crops }] = await Promise.all([
+  const [{ data: profile }, { data: farm }] = await Promise.all([
     supabase.from("users").select("nickname").eq("id", user.id).maybeSingle(),
     supabase
-      .from("crops")
-      .select("*, farm:farms!inner(user_id)")
-      .eq("farm.user_id", user.id)
-      .eq("status", "growing")
+      .from("farms")
+      .select("*")
       .order("created_at", { ascending: true })
-      .returns<Crop[]>(),
+      .limit(1)
+      .maybeSingle<Farm>(),
   ]);
 
-  const [recent, feed] = await Promise.all([
-    fetchRecentEntries(supabase, user.id, 3),
-    fetchFeed(supabase, user.id, 3),
-  ]);
+  const { data: crops } = await supabase
+    .from("crops")
+    .select("*, farm:farms!inner(user_id)")
+    .eq("farm.user_id", user.id)
+    .order("created_at", { ascending: true })
+    .returns<Crop[]>();
 
-  const growing = crops ?? [];
+  const all = crops ?? [];
+  const growing = all.filter((c) => c.status === "growing");
+  const finished = all.filter((c) => c.status === "finished");
   const nickname = profile?.nickname?.trim();
 
   return (
@@ -49,25 +54,31 @@ export default async function HomePage() {
           <div className="selvedge absolute inset-x-0 top-0 h-[5px]" aria-hidden />
           <div className="selvedge absolute inset-x-0 bottom-0 h-[5px]" aria-hidden />
 
-          {/* 들판에 흩어둔 것들 */}
-          <span aria-hidden className="absolute top-3 right-6 text-sm opacity-80">☁️</span>
-          <span aria-hidden className="absolute top-9 right-16 text-xs opacity-70">🐝</span>
-          <span aria-hidden className="absolute bottom-7 right-7 text-sm opacity-85">🌳</span>
-          <span aria-hidden className="absolute bottom-3 right-20 text-xs opacity-85">🍄</span>
-          <span aria-hidden className="absolute bottom-4 left-6 text-xs opacity-80">🌱</span>
+          <Cloud className="absolute top-3 right-6 h-6 w-6 opacity-90" />
+          <Bee className="absolute top-10 right-20 h-5 w-5 opacity-90" />
+          <Tree className="absolute right-7 bottom-5 h-7 w-7 opacity-90" />
+          <Mushroom className="absolute bottom-3 right-20 h-5 w-5 opacity-90" />
 
           <p className="relative text-base font-bold text-moss-700">작은 농사</p>
           <h1 className="relative mt-1 text-2xl font-bold text-ink-900">
             안녕하세요{nickname ? `, ${nickname}님` : ""}.
           </h1>
           <p className="relative mt-1 text-base text-ink-700">
-            오늘도 들러주셨네요.
+            {farm ? `${farm.name}${farm.region ? ` · ${farm.region}` : ""}` : "오늘도 들러주셨네요."}
           </p>
+
+          <Link
+            href="/my"
+            className="relative mt-3 inline-block text-base font-semibold text-moss-700 underline underline-offset-4"
+          >
+            내 정보
+          </Link>
         </header>
 
-        <section className="mt-6">
+        <section className="mt-7">
           <h2 className="mb-3 text-xl font-bold text-ink-900">오늘 우리 농장</h2>
-          {growing.length === 0 ? (
+
+          {all.length === 0 ? (
             <EmptyState
               title="아직 등록한 작물이 없어요."
               description="지금 키우고 있는 작물을 하나 등록해보세요."
@@ -75,77 +86,41 @@ export default async function HomePage() {
               ctaHref="/crop/new"
             />
           ) : (
-            <ul className="space-y-2">
+            <ul className="space-y-4">
               {growing.map((crop) => (
                 <li key={crop.id}>
-                  <Link
-                    href={`/crop/${crop.id}`}
-                    className="patch flex min-h-[60px] items-center gap-3 px-4 py-3"
-                  >
-                    <span
-                      aria-hidden
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center text-xl ${cropTint(crop.crop_name).tile}`}
-                      style={{ borderRadius: "0.75rem 0.85rem 0.78rem 0.82rem" }}
-                    >
-                      {cropEmoji(crop.crop_name)}
-                    </span>
-                    <span className="flex-1 text-xl font-semibold">
-                      {crop.crop_name}
-                    </span>
-                    <span className="text-lg text-ink-700">
-                      {growingLabel(crop.planted_at)}
-                    </span>
-                  </Link>
+                  <CropCard crop={crop} />
                 </li>
               ))}
             </ul>
           )}
         </section>
 
-        {/* 큰 CTA 두 개 — 사진 질문은 별도 탭이 아니라 여기에 둔다 (명세 11) */}
-        <section className="mt-6 grid gap-3">
+        {/* 큰 CTA 두 개 — 사진 질문은 별도 탭이 아니라 여기에 둔다 */}
+        <section className="mt-7 grid gap-3">
           <Link href="/question/new" className="btn-primary">
-            📷 사진으로 물어보기
+            사진으로 물어보기
           </Link>
           <Link href="/entry/new" className="btn-secondary">
-            ✏️ 오늘 농사 기록하기
+            오늘 농사 기록하기
           </Link>
         </section>
 
-        <section className="mt-8">
-          <h2 className="mb-3 text-xl font-bold text-ink-900">최근 기록</h2>
-          {recent.length === 0 ? (
-            <EmptyState
-              title="아직 농사 기록이 없어요."
-              description="오늘 모습을 사진으로 남겨보세요."
-              ctaLabel="오늘 농사 기록하기"
-              ctaHref="/entry/new"
-            />
-          ) : (
-            <ul className="space-y-4">
-              {recent.map((entry) => (
-                <li key={entry.id}>
-                  <EntryCard entry={entry} showCrop />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {all.length > 0 && (
+          <Link href="/crop/new" className="btn-secondary mt-3">
+            + 작물 등록하기
+          </Link>
+        )}
 
-        {feed.length > 0 && (
-          <section className="mt-8">
-            <div className="mb-3 flex items-baseline justify-between">
-              <h2 className="text-xl font-bold text-ink-900">
-                다른 사람들의 작은 농사
-              </h2>
-              <Link href="/feed" className="text-base font-semibold text-moss-700">
-                더 보기
-              </Link>
-            </div>
+        {finished.length > 0 && (
+          <section className="mt-9">
+            <h2 className="mb-3 text-xl font-bold text-ink-700">
+              농사를 마친 작물
+            </h2>
             <ul className="space-y-4">
-              {feed.map((entry) => (
-                <li key={entry.id}>
-                  <EntryCard entry={entry} showAuthor showCrop showReaction />
+              {finished.map((crop) => (
+                <li key={crop.id}>
+                  <CropCard crop={crop} />
                 </li>
               ))}
             </ul>

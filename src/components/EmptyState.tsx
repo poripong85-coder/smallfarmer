@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CropArt } from "@/components/art";
 
 /**
  * 명세 20장 — 빈 화면 문구.
@@ -24,9 +25,7 @@ export default function EmptyState({
         backgroundColor: "color-mix(in srgb, var(--color-paper-50) 70%, transparent)",
       }}
     >
-      <p aria-hidden className="text-3xl">
-        🌿
-      </p>
+      <CropArt name="새싹" className="mx-auto h-10 w-10" />
       <p className="mt-2 text-xl font-bold text-ink-900">{title}</p>
       <p className="mt-1.5 text-lg text-ink-700">{description}</p>
       <Link href={ctaHref} className="btn-primary mt-5">

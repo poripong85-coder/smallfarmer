@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/supabase/server";
 import KakaoLoginButton from "@/components/KakaoLoginButton";
+import { CropArt } from "@/components/art";
 
 export const metadata: Metadata = { title: "작은 농사" };
 
@@ -15,11 +16,10 @@ export default async function LoginPage() {
       <div className="mx-auto w-full max-w-sm">
         <div className="patch stitched px-7 py-12 text-center text-moss-700">
           <span
-            aria-hidden
-            className="inline-flex h-16 w-16 items-center justify-center bg-moss-100 text-3xl"
+            className="inline-flex h-16 w-16 items-center justify-center bg-moss-100"
             style={{ borderRadius: "var(--radius-patch-sm)" }}
           >
-            🌱
+            <CropArt name="새싹" className="h-10 w-10" />
           </span>
 
           <h1 className="mt-6 text-3xl font-bold text-ink-900">작은 농사</h1>
