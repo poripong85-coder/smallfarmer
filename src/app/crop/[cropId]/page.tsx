@@ -5,7 +5,8 @@ import EmptyState from "@/components/EmptyState";
 import EntryCard from "@/components/EntryCard";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { fetchCropEntries } from "@/lib/entries";
-import { cropEmoji, cropTint } from "@/lib/crops";
+import { cropTint } from "@/lib/crops";
+import { CropArt } from "@/components/art";
 import { formatDate, growingLabel } from "@/lib/dates";
 import type { Crop } from "@/lib/types";
 
@@ -56,11 +57,10 @@ export default async function CropDetailPage({ params }: Props) {
         <header className={`patch stitched mt-3 p-5 ${tint.line}`}>
           <div className="flex items-center gap-4">
             <span
-              aria-hidden
-              className={`flex h-16 w-16 shrink-0 items-center justify-center text-[30px] ${tint.tile}`}
+              className={`gingham flex h-16 w-16 shrink-0 items-center justify-center ${tint.tile}`}
               style={{ borderRadius: "var(--radius-patch-sm)" }}
             >
-              {cropEmoji(crop.crop_name)}
+              <CropArt name={crop.crop_name} className="h-11 w-11" />
             </span>
             <h1 className="text-3xl font-bold text-ink-900">
               {crop.crop_name}

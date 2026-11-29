@@ -1,11 +1,12 @@
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/supabase/server";
 import { getOnboardingStep, onboardingPath } from "@/lib/onboarding";
+import OnboardingSteps from "@/components/OnboardingSteps";
 import CropForm from "@/components/CropForm";
 
-export const metadata = { title: "작물 등록 · 작은 농사" };
+export const metadata = { title: "첫 작물 · 작은 농사" };
 
-/** 03 Onboarding — 첫 작물 등록 */
+/** 가입 3걸음 — 첫 작물 등록 (명세 03) */
 export default async function OnboardingCropPage() {
   const user = await getSessionUser();
   if (!user) redirect("/login");
@@ -15,6 +16,8 @@ export default async function OnboardingCropPage() {
 
   return (
     <main className="page">
+      <OnboardingSteps current={3} />
+
       <h1 className="page-title">
         지금 키우고 있는 작물을
         <br />

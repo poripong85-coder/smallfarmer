@@ -6,13 +6,8 @@ import { track } from "@/lib/analytics";
 import { FARM_TYPES, type FarmType } from "@/lib/types";
 
 /** 02 Onboarding — 농장 만들기 (명세 02) */
-export default function FarmForm({
-  defaultNickname,
-}: {
-  defaultNickname: string;
-}) {
+export default function FarmForm() {
   const router = useRouter();
-  const [nickname, setNickname] = useState(defaultNickname);
   const [name, setName] = useState("");
   const [region, setRegion] = useState("");
   const [farmType, setFarmType] = useState<FarmType>("텃밭");
@@ -29,7 +24,7 @@ export default function FarmForm({
       const res = await fetch("/api/farms", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, region, farmType, nickname }),
+        body: JSON.stringify({ name, region, farmType }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "농장을 만들지 못했어요.");
@@ -46,20 +41,6 @@ export default function FarmForm({
   return (
     <form onSubmit={submit} className="space-y-6">
       <div>
-        <label htmlFor="nickname" className="label">
-          어떻게 불러드릴까요?
-        </label>
-        <input
-          id="nickname"
-          value={nickname}
-          onChange={(e) => setNickname(e.target.value)}
-          placeholder="예: 영자"
-          className="field"
-          autoComplete="nickname"
-        />
-      </div>
-
-      <div>
         <label htmlFor="farm-name" className="label">
           농장 이름
         </label>
@@ -75,7 +56,7 @@ export default function FarmForm({
 
       <div>
         <label htmlFor="region" className="label">
-          농사 지역
+          농사 지역 (비워두면 가입 때 적은 곳을 써요)
         </label>
         <input
           id="region"

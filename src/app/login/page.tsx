@@ -16,7 +16,7 @@ export default async function LoginPage() {
       <div className="mx-auto w-full max-w-sm">
         <div className="patch stitched px-7 py-12 text-center text-moss-700">
           <span
-            className="inline-flex h-16 w-16 items-center justify-center bg-moss-100"
+            className="gingham inline-flex h-16 w-16 items-center justify-center bg-moss-100 text-moss-600"
             style={{ borderRadius: "var(--radius-patch-sm)" }}
           >
             <CropArt name="새싹" className="h-10 w-10" />

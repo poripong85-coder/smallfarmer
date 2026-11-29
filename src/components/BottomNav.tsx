@@ -15,7 +15,7 @@ import { usePathname } from "next/navigation";
  */
 const TABS = [
   { href: "/home", label: "홈" },
-  { href: "/journal", label: "농사일지" },
+  { href: "/journal", label: "작물일지" },
   { href: "/feed", label: "친구농장" },
 ];
 
