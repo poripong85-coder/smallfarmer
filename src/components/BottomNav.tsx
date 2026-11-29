@@ -44,7 +44,7 @@ export default function BottomNav() {
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-[58px] items-center justify-center text-base transition ${
+                className={`flex min-h-[58px] items-center justify-center whitespace-nowrap text-[0.95rem] transition ${
                   active ? "font-bold text-moss-700" : "font-medium text-ink-500"
                 }`}
               >
