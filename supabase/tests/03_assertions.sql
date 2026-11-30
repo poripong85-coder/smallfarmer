@@ -151,14 +151,22 @@ select assert(
   '내용만 있어도 기록이 저장돼야 한다'
 );
 
--- 사진도 내용도 없으면 막아야 한다.
+-- 작업만 찍은 기록도 저장돼야 한다 (빠른 기록)
+select assert(
+  (select work_type from create_entry_with_images(
+     'cccc0000-0000-0000-0000-000000000001', null, 'watered'
+   ))::text = 'watered',
+  '작업만 골라도 기록이 저장돼야 한다'
+);
+
+-- 사진도 내용도 작업도 없으면 막아야 한다.
 -- 이 제약은 deferrable 이라 원래 커밋할 때 걸린다. 블록 안에서는 아직 커밋 전이라
 -- set constraints all immediate 로 검사를 지금 돌려서 잡는다.
 do $$
 begin
   perform create_entry_with_images('cccc0000-0000-0000-0000-000000000001');
   set constraints all immediate;
-  raise exception '사진도 내용도 없는 빈 기록이 저장됐다'
+  raise exception '사진도 내용도 작업도 없는 빈 기록이 저장됐다'
     using errcode = 'triggered_action_exception';
 exception when raise_exception then null;
 end $$;

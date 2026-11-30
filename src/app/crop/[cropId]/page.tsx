@@ -143,6 +143,13 @@ export default async function CropDetailPage({ params }: Props) {
           </div>
         )}
 
+        <Link
+          href={`/crop/${crop.id}/photos`}
+          className="btn-secondary mt-3"
+        >
+          자란 모습 사진으로 보기
+        </Link>
+
         <section className="mt-8">
           <h2 className="handwritten mb-4 text-xl text-ink-900">
             {crop.crop_name} 일지

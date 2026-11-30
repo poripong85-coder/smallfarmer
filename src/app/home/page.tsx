@@ -4,10 +4,12 @@ import BottomNav from "@/components/BottomNav";
 import CropStrip from "@/components/CropStrip";
 import EmptyState from "@/components/EmptyState";
 import EntryCard from "@/components/EntryCard";
+import MemoryCard from "@/components/MemoryCard";
 import { Bee, Cloud, Tree } from "@/components/art";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { getOnboardingStep, onboardingPath } from "@/lib/onboarding";
 import { fetchRecentEntries } from "@/lib/entries";
+import { fetchMemory } from "@/lib/memory";
 import type { Crop, Farm } from "@/lib/types";
 
 export const metadata = { title: "작은 농사" };
@@ -43,7 +45,10 @@ export default async function HomePage() {
       .returns<Crop[]>(),
   ]);
 
-  const entries = await fetchRecentEntries(supabase, user.id, 20);
+  const [entries, memory] = await Promise.all([
+    fetchRecentEntries(supabase, user.id, 20),
+    fetchMemory(supabase, user.id),
+  ]);
   const growing = (crops ?? []).filter((c) => c.status === "growing");
   const nickname = profile?.nickname?.trim();
 
@@ -73,9 +78,16 @@ export default async function HomePage() {
           </Link>
         </header>
 
+        {/* 지난 기록이 돌아오는 자리 */}
+        {memory && (
+          <section className="mt-5">
+            <MemoryCard memory={memory} />
+          </section>
+        )}
+
         {/* 내 작물 줄 */}
         <section className="mt-5">
-          <CropStrip crops={growing} />
+          <CropStrip crops={growing} quickRecord />
         </section>
 
         <section className="mt-5 grid gap-3">

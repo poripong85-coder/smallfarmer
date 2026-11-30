@@ -35,7 +35,8 @@ export default function EntryForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const canSubmit = photos.length > 0 || content.trim().length > 0;
+  const canSubmit =
+    photos.length > 0 || content.trim().length > 0 || workType !== null;
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -162,7 +163,7 @@ export default function EntryForm({
 
       {!canSubmit && (
         <p className="text-center text-base text-ink-700">
-          사진 한 장만 올려도 저장할 수 있어요.
+          사진 한 장, 또는 오늘 한 일만 골라도 저장할 수 있어요.
         </p>
       )}
     </form>

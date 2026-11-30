@@ -32,13 +32,15 @@ export async function POST(request: Request) {
   const content = body.content?.trim() || null;
   const imageUrls = (body.imageUrls ?? []).filter(Boolean);
 
-  if (!content && imageUrls.length === 0) {
-    return jsonError("사진 또는 내용 중 하나는 남겨주세요.", 400);
-  }
-
   const workType = WORK_TYPES.some((w) => w.value === body.workType)
     ? body.workType
     : null;
+
+  // 사진, 내용, 작업 중 하나만 있으면 된다.
+  // '물 줬어요' 한 줄도 그 자체로 하나의 기록이다.
+  if (!content && imageUrls.length === 0 && !workType) {
+    return jsonError("사진, 내용, 작업 중 하나는 남겨주세요.", 400);
+  }
 
   const createdAt = body.date ? new Date(`${body.date}T12:00:00`) : null;
   const hasValidDate = createdAt && !Number.isNaN(createdAt.getTime());
