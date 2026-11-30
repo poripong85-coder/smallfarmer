@@ -9,6 +9,7 @@ import { todayInputValue } from "@/lib/dates";
 import { uploadCropPhotos } from "@/lib/image";
 import { WORK_TYPES, type Crop, type WorkType } from "@/lib/types";
 import { WorkArt } from "@/components/art";
+import PlantReply from "@/components/PlantReply";
 
 /**
  * 07 농사 기록 작성 (명세 04).
@@ -34,6 +35,10 @@ export default function EntryForm({
   const [isPublic, setIsPublic] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // 저장한 뒤 친구가 답할 자리
+  const [saved, setSaved] = useState<{ cropId: string; entryId: string } | null>(
+    null,
+  );
 
   const canSubmit =
     photos.length > 0 || content.trim().length > 0 || workType !== null;
@@ -69,12 +74,29 @@ export default function EntryForm({
       track("entry_created", { workType, hasPhoto: imageUrls.length > 0 });
       if (isPublic) track("entry_public_enabled", { entryId: data.entry.id });
 
-      router.push(cropId ? `/crop/${cropId}` : "/home");
       router.refresh();
+
+      // 작물이 있으면 그 친구가 답하도록 두고, 없으면 바로 돌아간다.
+      if (cropId) {
+        setSaved({ cropId, entryId: data.entry.id });
+        setBusy(false);
+      } else {
+        router.push("/home");
+      }
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);
     }
+  }
+
+  if (saved) {
+    return (
+      <PlantReply
+        cropId={saved.cropId}
+        entryId={saved.entryId}
+        onDone={() => router.push(`/crop/${saved.cropId}`)}
+      />
+    );
   }
 
   return (

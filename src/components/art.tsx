@@ -6,7 +6,7 @@
  * 색은 조각 색과 같은 결의 흐린 색을 쓴다.
  */
 
-const LINE = "#7a715d";
+export const LINE = "#7a715d";
 
 interface ArtProps {
   className?: string;
@@ -158,6 +158,11 @@ const SPROUT = (
     <path d="M24 21c0-6 4-10 10-9 0 5-4 9-10 9z" fill="#8fb36e" />
   </>
 );
+
+/** 작물 그림의 알맹이만. 다른 그림 안에 끼워 넣을 때 쓴다. */
+export function cropGlyph(name: string): React.ReactNode {
+  return CROP_ART[name.trim()] ?? SPROUT;
+}
 
 export function CropArt({ name, className }: { name: string } & ArtProps) {
   return (

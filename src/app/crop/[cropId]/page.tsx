@@ -6,7 +6,9 @@ import EntryCard from "@/components/EntryCard";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { fetchCropEntries } from "@/lib/entries";
 import { cropTint } from "@/lib/crops";
+import { vitalityFromEntries } from "@/lib/growth";
 import { CropArt } from "@/components/art";
+import PlantPanel from "@/components/PlantPanel";
 import { formatDate, growingLabel } from "@/lib/dates";
 import type { Crop } from "@/lib/types";
 
@@ -51,6 +53,15 @@ export default async function CropDetailPage({ params }: Props) {
     target_crop_id: crop.id,
   });
   const isMine = mine === true;
+
+  // 같이 자라고 같이 시드는 친구의 상태
+  const vitality = vitalityFromEntries(
+    entries.map((e) => ({
+      created_at: e.created_at,
+      work_type: e.work_type,
+      images: e.images,
+    })),
+  );
 
   return (
     <>
@@ -128,6 +139,8 @@ export default async function CropDetailPage({ params }: Props) {
             </p>
           )}
         </header>
+
+        <PlantPanel cropName={crop.crop_name} vitality={vitality} className="mt-4" />
 
         {isMine && (
           <div className="mt-6 grid gap-3">

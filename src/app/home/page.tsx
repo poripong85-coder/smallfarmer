@@ -10,6 +10,8 @@ import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { getOnboardingStep, onboardingPath } from "@/lib/onboarding";
 import { fetchRecentEntries } from "@/lib/entries";
 import { fetchMemory } from "@/lib/memory";
+import { vitalityFromEntries } from "@/lib/growth";
+import type { CropState } from "@/components/CropStrip";
 import type { Crop, Farm } from "@/lib/types";
 
 export const metadata = { title: "작은 농사" };
@@ -50,6 +52,38 @@ export default async function HomePage() {
     fetchMemory(supabase, user.id),
   ]);
   const growing = (crops ?? []).filter((c) => c.status === "growing");
+
+  // 작물마다 지금 어느 단계이고 얼마나 목마른지.
+  // 홈의 기록만으로는 모자라서 작물별 기록을 따로 센다.
+  const { data: tally } = await supabase
+    .from("entries")
+    .select("crop_id, created_at, work_type, entry_images(id)")
+    .eq("user_id", user.id)
+    .not("crop_id", "is", null)
+    .returns<
+      {
+        crop_id: string;
+        created_at: string;
+        work_type: string | null;
+        entry_images: { id: string }[];
+      }[]
+    >();
+
+  const states: CropState = {};
+  for (const crop of growing) {
+    const mine = (tally ?? [])
+      .filter((row) => row.crop_id === crop.id)
+      .map((row) => ({
+        created_at: row.created_at,
+        work_type: row.work_type,
+        images: row.entry_images ?? [],
+      }));
+    const vitality = vitalityFromEntries(mine);
+    states[crop.id] = {
+      stage: vitality.stage,
+      health: vitality.healthInfo.health,
+    };
+  }
   const nickname = profile?.nickname?.trim();
 
   return (
@@ -87,7 +121,7 @@ export default async function HomePage() {
 
         {/* 내 작물 줄 */}
         <section className="mt-5">
-          <CropStrip crops={growing} quickRecord />
+          <CropStrip crops={growing} quickRecord states={states} />
         </section>
 
         <section className="mt-5 grid gap-3">
