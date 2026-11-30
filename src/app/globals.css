@@ -1,0 +1,470 @@
+@import "tailwindcss";
+
+/*
+ * 작은 농사 — 식집사의 기록장
+ *
+ * 수채화로 칠한 조각(patch)을 종이에 붙이고 박음질로 두른 느낌.
+ * 색은 흐리게, 선은 손으로 그은 듯 끊기게, 바탕은 종이결이 비치게 한다.
+ *
+ * 다만 모양보다 읽기가 먼저다 (명세 19장).
+ * 본문은 16px 아래로 내려가지 않고, 누르는 것은 54px 아래로 내려가지 않는다.
+ * 손글씨체는 쓰지 않는다 — 예쁘지만 부모님 세대가 읽기 어렵다.
+ */
+@theme {
+  /* 밭 — 풀과 흙. 이 색이 바탕이 된다. */
+  --color-grass-100: #eef4e2;
+  --color-grass-200: #e4eed2;
+  --color-grass-300: #d8e6bf;
+  --color-soil-200: #e8dcc6;
+  --color-soil-300: #ddcdb0;
+  --color-soil-400: #d0bc99;
+
+  /* 종이 — 밭 위에 올려두는 조각 */
+  --color-paper-50: #fdfbf5;
+  --color-paper-100: #f8f4e9;
+  --color-paper-200: #efe8d7;
+  --color-paper-300: #e2d8c2;
+
+  /* 잉크 — 검정 대신 묽은 먹색 */
+  --color-ink-900: #3c463a;
+  --color-ink-700: #5c6857;
+  --color-ink-500: #828d7c;
+
+  /* 이끼 — 잎, 기본 행동 */
+  --color-moss-50: #e9f3dc;
+  --color-moss-100: #d8edc6;
+  --color-moss-200: #c3dbb4;
+  --color-moss-400: #94b884;
+  --color-moss-600: #5f8a50;
+  --color-moss-700: #4a6e3e;
+
+  /* 고사리 — 잎의 다른 결 */
+  --color-fern-50: #e0f2e9;
+  --color-fern-100: #cbeadd;
+  --color-fern-600: #4f8671;
+  --color-fern-700: #3d6b59;
+
+  /* 물안개 — 물주기, 비 */
+  --color-mist-50: #e4f0f9;
+  --color-mist-100: #d4e9f5;
+  --color-mist-300: #aecadd;
+  --color-mist-600: #5d87a3;
+
+  /* 흙 — 수확, 열매 */
+  --color-clay-50: #fdece0;
+  --color-clay-100: #fbe0cd;
+  --color-clay-400: #d9a184;
+  --color-clay-600: #b9704f;
+
+  /* 버터 — 볕 드는 자리 */
+  --color-butter-50: #fbf3d2;
+  --color-butter-100: #f6eec0;
+  --color-butter-700: #8a7533;
+
+  /* 꽃 — 반응, 자랑 */
+  --color-bloom-100: #fde3e8;
+  --color-bloom-400: #e3a3ad;
+  --color-bloom-600: #c4707f;
+
+  /*
+   * 다이어리에 적는 글씨 크기로. 앞서보다 한 호씩 낮췄다.
+   * 그래도 본문은 15px 아래로 내려가지 않게 둔다.
+   */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1rem;
+  --text-xl: 1.0625rem;
+  --text-2xl: 1.1875rem;
+
+  /* 조각 모서리 — 네 귀를 살짝 다르게 줘서 손으로 오린 느낌을 낸다 */
+  --radius-patch: 1.4rem 1.6rem 1.45rem 1.55rem;
+  --radius-patch-sm: 0.9rem 1.05rem 0.95rem 1rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-grass-200);
+  color: var(--color-ink-900);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  font-family:
+    "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
+}
+
+/*
+ * 손글씨는 날짜와 작은 이름표에만 쓴다.
+ * 본문까지 손글씨로 쓰면 읽기 나빠진다 — 적어둔 느낌만 내면 된다.
+ */
+@utility handwritten {
+  font-family: "Gaegu", "Nanum Pen Script", inherit;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/*
+ * 작은 밭.
+ * 위는 풀, 아래로 내려갈수록 흙. 가로로 짠 올을 겹쳐 돗자리처럼 보이게 하고,
+ * 그 위에 흙결을 얹는다. 한 장으로 고정해 두고 내용만 그 위를 지나간다.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--color-grass-200);
+  background-image:
+    /* 색연필 결 — 가로로 눕힌 성긴 결 */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55 1.1' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)' opacity='0.26'/%3E%3C/svg%3E"),
+    /* 세로 올 */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.3) 0 1px,
+      transparent 1px 5px
+    ),
+    /* 가로 올 */
+    repeating-linear-gradient(
+      180deg,
+      rgba(90, 72, 44, 0.035) 0 2px,
+      transparent 2px 7px
+    ),
+    /* 풀에서 흙으로 */
+    linear-gradient(
+      180deg,
+      var(--color-grass-100) 0%,
+      var(--color-grass-200) 18%,
+      var(--color-grass-300) 34%,
+      var(--color-soil-200) 56%,
+      var(--color-soil-300) 78%,
+      var(--color-soil-400) 100%
+    );
+  background-size: 180px 180px, auto, auto, 100% 100%;
+}
+
+/* 내용은 종이결 위로 */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * 되풀이되는 모양은 @utility 로 등록한다.
+ * Tailwind v4 에서는 이렇게 해야 다른 규칙에서 @apply 로 가져다 쓸 수 있다.
+ */
+
+/* ---------------------------------------------------------------------------
+ * 조각 — 수채화로 칠해 오려 붙인 한 장
+ * ------------------------------------------------------------------------ */
+@utility patch {
+  position: relative;
+  border-radius: var(--radius-patch);
+  background-color: var(--color-paper-50);
+  box-shadow:
+    0 1px 2px rgba(60, 70, 58, 0.04),
+    0 6px 16px -10px rgba(60, 70, 58, 0.18);
+}
+
+/* 박음질 — 가장자리 안쪽으로 한 땀씩 돌린 실 */
+@utility stitched {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.4rem;
+    border: 1.5px dashed color-mix(in srgb, currentColor 52%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+@utility patch-moss {
+  @apply patch stitched text-moss-700;
+  background-color: var(--color-moss-50);
+}
+
+/*
+ * 오려낸 스티커.
+ * 그림 둘레에 흰 종이를 조금 남기고 자른 것처럼 테두리를 두른다.
+ */
+@utility sticker {
+  position: relative;
+  border-radius: var(--radius-patch);
+  box-shadow:
+    0 0 0 5px var(--color-paper-50),
+    0 2px 3px rgba(60, 70, 58, 0.06),
+    0 10px 22px -14px rgba(60, 70, 58, 0.3);
+}
+
+/* 색연필로 칠한 면 */
+@utility penciled {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6 1.2' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23c)' opacity='0.22'/%3E%3C/svg%3E");
+    background-size: 120px 120px;
+  }
+}
+
+/*
+ * 줄노트.
+ * 글줄 간격과 줄 간격을 똑같이 맞춰야 글씨가 줄 위에 앉는다.
+ */
+@utility ruled {
+  line-height: 1.75rem;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 1.7rem,
+    color-mix(in srgb, var(--color-mist-300) 40%, transparent) 1.7rem 1.75rem
+  );
+}
+
+/* 공책 왼쪽의 붉은 여백선 */
+@utility margin-rule {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 2.1rem;
+    width: 1px;
+    background-color: color-mix(in srgb, var(--color-clay-400) 55%, transparent);
+    pointer-events: none;
+  }
+}
+
+/* 종이를 붙여둔 테이프 한 조각 */
+@utility tape {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 72px;
+    height: 18px;
+    transform: translateX(-50%) rotate(-2.5deg);
+    background-color: color-mix(in srgb, var(--color-butter-100) 80%, transparent);
+    box-shadow: 0 1px 2px rgba(60, 70, 58, 0.08);
+    pointer-events: none;
+  }
+}
+
+/* 손으로 붙인 듯 조금씩 비뚤게 */
+@utility tilt-a { transform: rotate(-1.1deg); }
+@utility tilt-b { transform: rotate(0.8deg); }
+
+/* 깅엄 — 체크무늬 천 */
+@utility gingham {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, currentColor 16%, transparent) 0 9px,
+      transparent 9px 18px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      color-mix(in srgb, currentColor 16%, transparent) 0 9px,
+      transparent 9px 18px
+    );
+}
+
+/*
+ * 보송한 가장자리.
+ * 펠트 조각처럼 바깥으로 같은 색이 번지게 둔다.
+ * ::before 를 쓰므로 박음질(::after)과 겹치지 않는다.
+ */
+@utility fuzzy {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: currentColor;
+    opacity: 0.42;
+    filter: blur(7px);
+    pointer-events: none;
+  }
+}
+
+/* 박음질 변주 — 조각마다 다른 실로 두른 것처럼 */
+@utility stitched-dot {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0.4rem;
+    border: 2.5px dotted color-mix(in srgb, currentColor 48%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
+
+@utility patch-fern {
+  @apply patch stitched text-fern-700;
+  background-color: var(--color-fern-50);
+}
+
+@utility patch-mist {
+  @apply patch stitched text-mist-600;
+  background-color: var(--color-mist-50);
+}
+
+@utility patch-bloom {
+  @apply patch stitched text-bloom-600;
+  background-color: var(--color-bloom-100);
+}
+
+/*
+ * 짜놓은 들판.
+ * 가로 띠를 겹쳐 돗자리처럼 짠 뒤, 그 위에 작은 것들을 흩어 놓는다.
+ */
+@utility woven-field {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-patch);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.24) 0 1px,
+      transparent 1px 4px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(90, 72, 44, 0.055) 0 2px,
+      transparent 2px 5px
+    ),
+    linear-gradient(
+      180deg,
+      #f4f7e8 0%,
+      #ecf2dc 26%,
+      #e2ebcb 48%,
+      #d8e5bd 70%,
+      #cfdfb0 100%
+    );
+}
+
+/* 돗자리 가장자리의 색실 */
+@utility selvedge {
+  background-image: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-clay-600) 70%, transparent) 0 2px,
+    transparent 2px 4px,
+    color-mix(in srgb, var(--color-moss-700) 60%, transparent) 4px 6px,
+    transparent 6px 9px
+  );
+}
+
+/* ---------------------------------------------------------------------------
+ * 누르는 것 — 최소 높이 54px (명세 19장)
+ * ------------------------------------------------------------------------ */
+@utility btn {
+  @apply inline-flex min-h-[50px] w-full items-center justify-center gap-2
+         px-5 text-lg font-semibold transition
+         active:scale-[0.99] disabled:opacity-45 disabled:active:scale-100;
+  border-radius: var(--radius-patch);
+}
+
+@utility btn-primary {
+  @apply btn text-paper-50;
+  background-color: var(--color-moss-600);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 14px -8px rgba(74, 110, 62, 0.65);
+  &:hover {
+    background-color: var(--color-moss-700);
+  }
+}
+
+@utility btn-secondary {
+  @apply btn stitched text-ink-900;
+  background-color: var(--color-paper-50);
+  box-shadow: 0 1px 2px rgba(60, 70, 58, 0.05);
+  &:hover {
+    background-color: var(--color-paper-200);
+  }
+}
+
+@utility btn-kakao {
+  @apply btn text-[#191600];
+  background-color: #fee500;
+  box-shadow: 0 6px 14px -8px rgba(120, 105, 0, 0.6);
+  &:hover {
+    filter: brightness(0.96);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * 고르는 것 — 작업 종류, 농장 형태, 작물
+ * ------------------------------------------------------------------------ */
+@utility chip {
+  @apply inline-flex min-h-[44px] items-center justify-center gap-1.5
+         px-3 text-base font-medium transition;
+  border-radius: var(--radius-patch-sm);
+  background-color: var(--color-paper-50);
+  color: var(--color-ink-700);
+  box-shadow: inset 0 0 0 1.5px var(--color-paper-300);
+}
+
+@utility chip-on {
+  background-color: var(--color-moss-100);
+  color: var(--color-moss-700);
+  box-shadow: inset 0 0 0 2px var(--color-moss-400);
+}
+
+/* ---------------------------------------------------------------------------
+ * 적는 것
+ * ------------------------------------------------------------------------ */
+@utility card {
+  @apply patch p-5;
+}
+
+@utility field {
+  @apply min-h-[50px] w-full px-3.5 text-lg outline-none transition;
+  border-radius: var(--radius-patch-sm);
+  background-color: var(--color-paper-50);
+  color: var(--color-ink-900);
+  box-shadow: inset 0 0 0 1.5px var(--color-paper-300);
+  &::placeholder {
+    color: var(--color-ink-500);
+  }
+  &:focus {
+    box-shadow: inset 0 0 0 2px var(--color-moss-400);
+  }
+}
+
+@utility label {
+  @apply mb-2 block text-lg font-semibold;
+  color: var(--color-ink-900);
+}
+
+/* 작은 이름표 — 날짜, 공개 표시 */
+@utility tag {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 text-sm font-semibold;
+  border-radius: 0.6rem 0.7rem 0.62rem 0.68rem;
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-lg px-5 py-6;
+}
+
+@utility page-title {
+  @apply text-2xl font-bold;
+  color: var(--color-ink-900);
+  letter-spacing: -0.01em;
+}
