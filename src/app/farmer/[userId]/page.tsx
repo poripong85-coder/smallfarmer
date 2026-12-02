@@ -1,11 +1,14 @@
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import BottomNav from "@/components/BottomNav";
-import CropStrip from "@/components/CropStrip";
+import PlantArt from "@/components/PlantArt";
 import EntryCard from "@/components/EntryCard";
 import FollowButton from "@/components/FollowButton";
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { ENTRY_SELECT, mapEntry } from "@/lib/entries";
 import { fetchFollowCounts } from "@/lib/follows";
+import { characterOf } from "@/lib/characters";
+import { vitalityFromEntries } from "@/lib/growth";
 import type { Crop, EntryWithDetails, User } from "@/lib/types";
 
 type Props = { params: Promise<{ userId: string }> };
@@ -78,6 +81,23 @@ export default async function FarmerPage({ params }: Props) {
     }
   }
 
+  // 공개된 일지만 보이니, 친구의 상태도 그만큼만 가늠한다.
+  const friends = crops.map((crop) => {
+    const mine = entries
+      .filter((entry) => entry.crop?.id === crop.id)
+      .map((entry) => ({
+        created_at: entry.created_at,
+        work_type: entry.work_type,
+        images: entry.images,
+      }));
+    const vitality = vitalityFromEntries(mine);
+    return {
+      crop,
+      stage: vitality.stage,
+      health: vitality.healthInfo.health,
+    };
+  });
+
   return (
     <>
       <main className="page">
@@ -133,9 +153,35 @@ export default async function FarmerPage({ params }: Props) {
           </dl>
         </header>
 
-        {crops.length > 0 && (
+        {friends.length > 0 && (
           <section className="mt-5">
-            <CropStrip crops={crops} />
+            <h2 className="handwritten mb-2 text-lg text-ink-900">
+              이 밭의 친구들
+            </h2>
+            <ul className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1">
+              {friends.map((friend) => (
+                <li key={friend.crop.id} className="shrink-0">
+                  <Link
+                    href={`/crop/${friend.crop.id}`}
+                    className="flex w-[84px] flex-col items-center"
+                  >
+                    <PlantArt
+                      stage={friend.stage}
+                      health={friend.health}
+                      cropName={friend.crop.crop_name}
+                      character={characterOf(friend.crop.crop_name)}
+                      className="h-[76px] w-[76px]"
+                    />
+                    <span className="-mt-1 truncate text-sm font-bold text-ink-900">
+                      {friend.crop.crop_name}
+                    </span>
+                    <span className="handwritten text-xs text-clay-600">
+                      {characterOf(friend.crop.crop_name).title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

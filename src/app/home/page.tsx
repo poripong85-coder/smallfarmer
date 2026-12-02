@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import BottomNav from "@/components/BottomNav";
-import CropStrip from "@/components/CropStrip";
+import FieldScene from "@/components/FieldScene";
 import EmptyState from "@/components/EmptyState";
 import EntryCard from "@/components/EntryCard";
 import MemoryCard from "@/components/MemoryCard";
-import { Bee, Cloud, Tree } from "@/components/art";
+
 import { createClient, getSessionUser } from "@/lib/supabase/server";
 import { getOnboardingStep, onboardingPath } from "@/lib/onboarding";
 import { fetchRecentEntries } from "@/lib/entries";
 import { fetchMemory } from "@/lib/memory";
 import { vitalityFromEntries } from "@/lib/growth";
-import type { CropState } from "@/components/CropStrip";
+import type { CropState } from "@/components/FieldScene";
 import type { Crop, Farm } from "@/lib/types";
 
 export const metadata = { title: "작은 농사" };
@@ -89,42 +89,44 @@ export default async function HomePage() {
   return (
     <>
       <main className="page">
-        {/* 짜놓은 들판 한 폭. 아침에 밭을 내다보는 자리다. */}
-        <header className="woven-field penciled px-5 py-5">
-          <div className="selvedge absolute inset-x-0 top-0 h-[5px]" aria-hidden />
-          <div className="selvedge absolute inset-x-0 bottom-0 h-[5px]" aria-hidden />
-
-          <Cloud className="absolute top-3 right-6 h-6 w-6 opacity-90" />
-          <Bee className="absolute top-10 right-20 h-5 w-5 opacity-90" />
-          <Tree className="absolute right-7 bottom-4 h-7 w-7 opacity-90" />
-
-          <h1 className="relative text-lg font-bold text-ink-900">
+        {/*
+          * 우리 밭.
+          * 메뉴를 목록으로 세우지 않고 풍경에 세운다.
+          * 옆으로 밀면서 둘러보다가 가고 싶은 데를 누른다.
+          */}
+        <header className="flex items-baseline justify-between">
+          <h1 className="text-lg font-bold text-ink-900">
             안녕하세요{nickname ? `, ${nickname}님` : ""}.
           </h1>
-          <p className="relative mt-0.5 text-base text-ink-700">
-            {farm ? `${farm.name}${farm.region ? ` · ${farm.region}` : ""}` : ""}
-          </p>
           <Link
             href="/my"
-            className="relative mt-2 inline-block text-base font-semibold text-moss-700 underline underline-offset-4"
+            className="text-base font-semibold text-moss-700 underline underline-offset-4"
           >
             내 정보
           </Link>
         </header>
+        {farm && (
+          <p className="handwritten text-base text-clay-600">
+            {farm.name}
+            {farm.region ? ` · ${farm.region}` : ""}
+          </p>
+        )}
+
+        <div className="mt-3">
+          <FieldScene crops={growing} states={states} farmName={farm?.name} />
+          <p className="mt-1 text-center text-xs text-ink-500">
+            옆으로 밀어 둘러보세요. 작물을 길게 누르면 바로 기록할 수 있어요.
+          </p>
+        </div>
 
         {/* 지난 기록이 돌아오는 자리 */}
         {memory && (
-          <section className="mt-5">
+          <section className="mt-6">
             <MemoryCard memory={memory} />
           </section>
         )}
 
-        {/* 내 작물 줄 */}
-        <section className="mt-5">
-          <CropStrip crops={growing} quickRecord states={states} />
-        </section>
-
-        <section className="mt-5 grid gap-3">
+        <section className="mt-6 grid gap-3">
           <Link href="/entry/new" className="btn-primary">
             오늘 농사 기록하기
           </Link>

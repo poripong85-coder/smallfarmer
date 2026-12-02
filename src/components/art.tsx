@@ -10,6 +10,7 @@ export const LINE = "#7a715d";
 
 interface ArtProps {
   className?: string;
+  style?: React.CSSProperties;
 }
 
 function Paper({
@@ -279,5 +280,74 @@ export function Bee({ className }: ArtProps) {
       <path d="M24 17v14M29 18c0 5 0 9-1 12" />
       <path d="M22 16c-3-4-8-5-9-2s2 6 6 6M27 16c3-4 8-5 9-2s-2 6-6 6" fill="#f4f6ee" />
     </Paper>
+  );
+}
+
+/* ------------------------------------------------- 풍경에 세우는 것들 */
+
+/** 창고 — 작물일지로 들어가는 문 */
+export function Shed({ className, style }: ArtProps) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} style={style} aria-hidden="true"
+      fill="none" stroke={LINE} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 30 32 13l24 17v26H8z" fill="#e6d2b4" />
+      <path d="M6 31 32 11l26 20" fill="#b9815c" />
+      <path d="M6 31 32 11l26 20H6z" fill="#c08a62" />
+      <path d="M24 56V40h16v16z" fill="#9c6f4e" />
+      <path d="M32 40v16" strokeWidth={1.3} />
+      <path d="M14 36h8v7h-8z" fill="#cfe3ee" />
+      <path d="M42 36h8v7h-8z" fill="#cfe3ee" />
+    </svg>
+  );
+}
+
+/** 대문과 길 — 친구농장으로 나가는 쪽 */
+export function Gate({ className, style }: ArtProps) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} style={style} aria-hidden="true"
+      fill="none" stroke={LINE} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 56V26h24v30" fill="#efe4cd" />
+      <path d="M16 26h32l-4-7H20z" fill="#9dc07a" />
+      <path d="M20 34h24M20 42h24" strokeWidth={1.3} />
+      <path d="M32 26v30" strokeWidth={1.3} />
+      <path d="M12 56h40" />
+    </svg>
+  );
+}
+
+/** 집 — 내 정보 */
+export function Cottage({ className, style }: ArtProps) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} style={style} aria-hidden="true"
+      fill="none" stroke={LINE} strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 32v24h40V32z" fill="#f3ead6" />
+      <path d="M8 33 32 14l24 19z" fill="#d79a86" />
+      <path d="M27 56V42h10v14z" fill="#b5795f" />
+      <path d="M17 38h8v8h-8z" fill="#cfe3ee" />
+      <path d="M41 38h7v8h-7z" fill="#cfe3ee" />
+      <path d="M44 22v-6h4v10" fill="#d79a86" />
+    </svg>
+  );
+}
+
+/** 덤불 — 풀밭 가장자리에 늘어놓는다 */
+export function Shrub({ className, style }: ArtProps) {
+  return (
+    <svg viewBox="0 0 32 24" className={className} style={style} aria-hidden="true"
+      fill="none" stroke={LINE} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 20c-1-7 4-12 12-12s13 5 12 12z" fill="#b98b63" />
+      <path d="M9 20c0-4 3-7 7-7s7 3 7 7" strokeWidth={1.2} opacity={0.45} />
+      <path d="M2 20h28" stroke="#7faa5b" strokeWidth={2.2} />
+    </svg>
+  );
+}
+
+/** 구름 한 조각 — 하늘에 흩어둔다 */
+export function Puff({ className, style }: ArtProps) {
+  return (
+    <svg viewBox="0 0 48 24" className={className} style={style} aria-hidden="true"
+      fill="none" stroke={LINE} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 20c-3 0-6-2-6-5s3-5 6-4c0-4 4-7 8-7s8 3 8 6c4-1 8 1 8 5s-3 5-6 5z" fill="#fbf7ea" />
+    </svg>
   );
 }
